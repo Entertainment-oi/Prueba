@@ -1,0 +1,1651 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual"
+    />
+    <title>Made3D Studio Beta — Configuración</title>
+    <meta
+      name="description"
+      content="Configuración de Made3D Studio Beta: preferencias de orientación, tema visual y distribución del editor."
+    />
+    <link rel="icon" type="image/svg+xml" href="./public/icon.svg" />
+    <link rel="manifest" href="./manifest.json" />
+    <meta name="theme-color" content="#08090f" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Made3D Beta" />
+    <link rel="apple-touch-icon" href="./public/apple-touch-icon.png" />
+    <meta property="og:title" content="Made3D Studio Beta — Configuración" />
+    <meta
+      property="og:description"
+      content="Configura orientación, tema visual con círculo cromático y opciones del editor en Made3D Studio Beta."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:wght@400;500;600;700&family=Mountains+of+Christmas:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+      crossorigin="anonymous"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:wght@400;500;600;700&family=Mountains+of+Christmas:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <script>
+      (function () {
+        var doc = document.documentElement;
+        doc.classList.add('is-booting');
+        try {
+          var nav = navigator;
+          var ua = String(nav.userAgent || '');
+          var isPhoneUA = /iphone|ipod|windows phone|iemobile|blackberry|bb10|opera mini|mobile.*firefox/i.test(ua) || (/android/i.test(ua) && /mobile/i.test(ua));
+          var isTabletUA = /ipad|tablet|playbook|silk/i.test(ua) || (/android/i.test(ua) && !/mobile/i.test(ua));
+          var isDesktop = nav.userAgentData && nav.userAgentData.mobile === false && /windows nt|macintosh|cros|x11|linux x86_64/i.test(ua);
+          var coarse = typeof window.matchMedia === 'function' ? Boolean(window.matchMedia('(pointer: coarse)').matches) : false;
+          var shortSide = Math.min(Number(window.screen && window.screen.width) || window.innerWidth || 9999, Number(window.screen && window.screen.height) || window.innerHeight || 9999);
+          var isPhone = Boolean((nav.userAgentData && nav.userAgentData.mobile) || isPhoneUA || (!isTabletUA && !isDesktop && coarse && Number(nav.maxTouchPoints || 0) > 0 && shortSide <= 600));
+          if (isPhone) {
+            doc.classList.add('is-mobile-phone');
+            var iw = Number(window.innerWidth || 0);
+            var ih = Number(window.innerHeight || 0);
+            var cw = Number(doc.clientWidth || 0);
+            var ch = Number(doc.clientHeight || 0);
+            var vv = window.visualViewport;
+            var vvScale = vv && Number(vv.scale || 1);
+            var scaleMul = isFinite(vvScale) && vvScale > 1.05 && vvScale < 8 ? vvScale : 1;
+            var vvW = vv && Number(vv.width || 0) > 0 ? Number(vv.width) * scaleMul : 0;
+            var vvH = vv && Number(vv.height || 0) > 0 ? Number(vv.height) * scaleMul : 0;
+            var wC = [];
+            if (vvW >= 100) wC.push(vvW);
+            if (iw >= 100) wC.push(iw);
+            if (cw >= 100) wC.push(cw);
+            var hC = [];
+            if (vvH >= 100) hC.push(vvH);
+            if (ih >= 100) hC.push(ih);
+            if (ch >= 100) hC.push(ch);
+            var vpW = wC.length ? Math.min.apply(null, wC) : Math.max(0, iw, vvW, cw);
+            var vpH = hC.length ? Math.min.apply(null, hC) : Math.max(0, ih, vvH, ch);
+            var dpr = Number(window.devicePixelRatio || 1);
+            var sw = Number(window.screen && window.screen.width || 0);
+            var sh = Number(window.screen && window.screen.height || 0);
+            var saw = Number(window.screen && window.screen.availWidth || 0);
+            var sah = Number(window.screen && window.screen.availHeight || 0);
+            if (isFinite(dpr) && dpr > 1 && sw > 0 && sh > 0 && iw > 0 && ih > 0 && Math.min(sw, sh) > Math.min(iw, ih) * 1.4) {
+              sw /= dpr; sh /= dpr; saw /= dpr; sah /= dpr;
+            }
+            var vpPortrait = vpW > 0 && vpH > 0 ? vpW <= vpH : iw <= ih;
+            var scrW = sw > 0 && sh > 0 ? (vpPortrait ? Math.min(sw, sh) : Math.max(sw, sh)) : 0;
+            var scrH = sw > 0 && sh > 0 ? (vpPortrait ? Math.max(sw, sh) : Math.min(sw, sh)) : 0;
+            var avH = saw > 0 && sah > 0 ? (vpPortrait ? Math.max(saw, sah) : Math.min(saw, sah)) : 0;
+            var isPreloadBoot = String(window.location && window.location.search || '').indexOf('made3d_preload=1') !== -1;
+            var isShellChildBoot = false;
+            try { isShellChildBoot = Boolean(window.parent && window.parent !== window && window.parent.__MADE3D_SHELL_HOST__); } catch (_) { isShellChildBoot = false; }
+            var parentFsBoot = false;
+            if (isShellChildBoot) {
+              try { parentFsBoot = Boolean((window.parent.document && window.parent.document.fullscreenElement) || (window.parent.matchMedia && window.parent.matchMedia('(display-mode: fullscreen)').matches)); } catch (_) { parentFsBoot = false; }
+            }
+            var isDisplayFsBoot = Boolean(typeof window.matchMedia === 'function' && window.matchMedia('(display-mode: fullscreen)').matches);
+            if (scrW >= 200 && scrH >= 200) {
+              if (vpW > scrW) vpW = scrW;
+              if (vpH > scrH) vpH = (!(isDisplayFsBoot || parentFsBoot) && avH >= 200 && avH < scrH) ? avH : scrH;
+            }
+            vpW = Math.round(vpW);
+            vpH = Math.round(vpH);
+            vpPortrait = vpW > 0 && vpH > 0 ? vpW <= vpH : iw <= ih;
+            var nativeDisplayFsBoot = isDisplayFsBoot && (scrH < 200 || vpH >= scrH - 64 || (avH >= 200 && avH < scrH - 24 && vpH > avH + 16));
+            var earlySeenFs = parentFsBoot || nativeDisplayFsBoot;
+            var isAndroidMobile = /android/i.test(ua) && !/iphone|ipad|ipod/i.test(ua) && (isPhone || /mobile/i.test(ua) || shortSide < 900);
+            var isStandaloneBoot = Boolean((typeof window.matchMedia === 'function' && (window.matchMedia('(display-mode: standalone)').matches || isDisplayFsBoot)) || nav.standalone === true);
+            try { if (typeof sessionStorage !== 'undefined') sessionStorage.removeItem('made3d_was_fullscreen'); } catch (_) {}
+            var fsVpMap = null;
+            try {
+              var fsVpRaw = typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('made3d_fs_vp_v1') : null;
+              if (!fsVpRaw && typeof localStorage !== 'undefined') fsVpRaw = localStorage.getItem('made3d_pwa_fs_vp_v1');
+              fsVpMap = fsVpRaw ? JSON.parse(fsVpRaw) : null;
+            } catch (_) { fsVpMap = null; }
+            var isCssRot = false;
+            var initBucket = vpPortrait ? 'portrait' : 'landscape';
+            var lockedFsInit = !isCssRot && (nativeDisplayFsBoot || parentFsBoot) && fsVpMap && fsVpMap[initBucket];
+            if (lockedFsInit && lockedFsInit.width >= 100 && lockedFsInit.height >= 100) {
+              var initDw = lockedFsInit.width - vpW, initDh = lockedFsInit.height - vpH;
+              var initSmallDip = initBucket === 'portrait' ? (initDw >= 0 && initDh >= 0 && initDh <= 180 && initDw <= 96) : (initDw >= 0 && initDh >= 0 && initDw <= 180 && initDh <= 96);
+              if ((initDw > 0 || initDh > 0) && initSmallDip && (nativeDisplayFsBoot || parentFsBoot)) {
+                vpW = Math.round(lockedFsInit.width);
+                vpH = Math.round(lockedFsInit.height);
+              }
+            }
+            if (vpW >= 100 && vpH >= 100) {
+              doc.style.setProperty('--app-vw', (isCssRot ? vpH : vpW) + 'px');
+              doc.style.setProperty('--app-vh', (isCssRot ? vpW : vpH) + 'px');
+            }
+            if (!isPreloadBoot && !isShellChildBoot && isAndroidMobile && typeof document.addEventListener === 'function') {
+              var earlyFsEnterTs = 0;
+              var lastEarlyPort = vpPortrait;
+              var syncEarlyViewport = function () {
+                try {
+                  var eIw = Number(window.innerWidth || 0), eIh = Number(window.innerHeight || 0);
+                  var eVv = window.visualViewport;
+                  var eVvW = eVv && Number(eVv.width || 0) > 0 ? Number(eVv.width) : 0;
+                  var eVvH = eVv && Number(eVv.height || 0) > 0 ? Number(eVv.height) : 0;
+                  var eW = eVvW >= 100 && eIw >= 100 ? Math.min(eVvW, eIw) : Math.max(eVvW, eIw);
+                  var eH = eVvH >= 100 && eIh >= 100 ? Math.min(eVvH, eIh) : Math.max(eVvH, eIh);
+                  if (eW >= 100 && eH >= 100) {
+                    var ePort = eW <= eH;
+                    var eRot = false;
+                    var eBucket = ePort ? 'portrait' : 'landscape';
+                    var eScrH = sw > 0 && sh > 0 ? (ePort ? Math.max(sw, sh) : Math.min(sw, sh)) : 0;
+                    var eAvH = saw > 0 && sah > 0 ? (ePort ? Math.max(saw, sah) : Math.min(saw, sah)) : 0;
+                    var eSysBars = eAvH >= 200 && eScrH >= 200 && eAvH < eScrH - 24 && eH <= eAvH + 16;
+                    var eNativeFsNow = isDisplayFsBoot && !eSysBars && (eScrH < 200 || eH >= eScrH - 64 || (eAvH >= 200 && eAvH < eScrH - 24 && eH > eAvH + 16));
+                    var curMap = {};
+                    try {
+                      var sRaw = typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('made3d_fs_vp_v1') : null;
+                      var lRaw = typeof localStorage !== 'undefined' ? localStorage.getItem('made3d_pwa_fs_vp_v1') : null;
+                      curMap = JSON.parse(sRaw || lRaw || '{}') || {};
+                    } catch (_) {}
+                    var lck = curMap && curMap[eBucket];
+                    if (document.fullscreenElement || eNativeFsNow) {
+                      earlySeenFs = true;
+                      if (!earlyFsEnterTs) earlyFsEnterTs = Date.now();
+                      if (!eRot) {
+                        var inAnim = Date.now() - earlyFsEnterTs < 350;
+                        var usedLocked = false;
+                        if (inAnim && lck && lck.width >= 100 && lck.height >= 100) {
+                          var aDw = lck.width - eW, aDh = lck.height - eH;
+                          var aDip = eBucket === 'portrait' ? (aDw >= 0 && aDh >= 0 && aDh <= 180 && aDw <= 96) : (aDw >= 0 && aDh >= 0 && aDw <= 180 && aDh <= 96);
+                          if ((aDw > 0 || aDh > 0) && aDip) {
+                            eW = lck.width;
+                            eH = lck.height;
+                            usedLocked = true;
+                          }
+                        }
+                        if (!usedLocked) {
+                          curMap[eBucket] = { width: Math.round(eW), height: Math.round(eH) };
+                          var serializedFs = JSON.stringify(curMap);
+                          try { if (typeof sessionStorage !== 'undefined') sessionStorage.setItem('made3d_fs_vp_v1', serializedFs); } catch (_) {}
+                          try { if (typeof localStorage !== 'undefined') localStorage.setItem('made3d_pwa_fs_vp_v1', serializedFs); } catch (_) {}
+                        }
+                      }
+                    } else if (!eRot && earlySeenFs && !eSysBars && ePort === lastEarlyPort) {
+                      if (lck && lck.width >= 100 && lck.height >= 100) {
+                        var dW = lck.width - eW, dH = lck.height - eH;
+                        var sDip = dW >= 0 && dH >= 0 && dH <= 72 && dW <= 72;
+                        if ((dW > 0 || dH > 0) && sDip) {
+                          eW = lck.width;
+                          eH = lck.height;
+                        }
+                      }
+                    }
+                    lastEarlyPort = ePort;
+                    doc.style.setProperty('--app-vw', Math.round(eRot ? eH : eW) + 'px');
+                    doc.style.setProperty('--app-vh', Math.round(eRot ? eW : eH) + 'px');
+                  }
+                } catch (_) {}
+              };
+              document.addEventListener('fullscreenchange', function () {
+                if (document.fullscreenElement) {
+                  earlySeenFs = true;
+                  earlyFsEnterTs = Date.now();
+                }
+                syncEarlyViewport();
+              });
+            }
+            var savedCorners = localStorage.getItem('made3d_screen_corners_v1');
+            if (savedCorners === 'rounded') {
+              doc.classList.add('is-rounded-corners');
+              doc.classList.remove('is-square-corners');
+            } else if (savedCorners === 'square') {
+              doc.classList.add('is-square-corners');
+              doc.classList.remove('is-rounded-corners');
+            }
+            var isFsDisplayBoot = Boolean(isDisplayFsBoot || isStandaloneBoot || parentFsBoot || document.fullscreenElement);
+            if (isFsDisplayBoot) {
+              doc.classList.add('is-display-fullscreen');
+            }
+            var savedSafeRaw = (isFsDisplayBoot || localStorage.getItem('made3d_display_mode_v1') === 'fullscreen')
+              ? localStorage.getItem('made3d_safe_area_insets_v1')
+              : null;
+            if (savedSafeRaw) {
+              var parsedSafe = JSON.parse(savedSafeRaw);
+              var safeBucket = vpPortrait ? 'portrait' : 'landscape';
+              var bInsets = parsedSafe && parsedSafe[safeBucket];
+              if (bInsets) {
+                var safeEdges = ['top', 'right', 'bottom', 'left'];
+                for (var ei = 0; ei < safeEdges.length; ei++) {
+                  var edge = safeEdges[ei];
+                  if (safeBucket === 'landscape' && edge === 'top') continue;
+                  var evalPx = Number(bInsets[edge]);
+                  if (isFinite(evalPx) && evalPx > 0 && evalPx <= 120) {
+                    doc.style.setProperty('--safe-env-' + edge, 'max(env(safe-area-inset-' + edge + ', 0px), ' + Math.round(evalPx) + 'px)');
+                  }
+                }
+              }
+            }
+          }
+          var defaultFontUi = "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+          var defaultFontMono = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+          var presets = {
+            glassmorphism: { a: '#5b78bd', st: '#745ca3', ink: '#c7d2f2', bg: '#090c14', be: '#0f1423', pn: 'rgba(18, 24, 44, 0.72)', ps: '#12182b', ph: '#1a223b', pe: '#202948' },
+            amber: { a: '#f59e0b', st: '#d97706', ink: '#fde68a', bg: '#0d0e12', be: '#14161d', pn: 'rgba(20, 22, 28, 0.94)', ps: '#16181f', ph: '#1c1f29', pe: '#1e212b' },
+            ocean: { a: '#38bdf8', st: '#0284c7', ink: '#bae6fd', bg: '#0a0f16', be: '#101723', pn: 'rgba(17, 24, 36, 0.94)', ps: '#131b29', ph: '#192335', pe: '#1c273b' },
+            emerald: { a: '#34d399', st: '#059669', ink: '#a7f3d0', bg: '#0a100e', be: '#101916', pn: 'rgba(17, 27, 23, 0.94)', ps: '#131f1b', ph: '#192823', pe: '#1c2d27' },
+            violet: { a: '#a78bfa', st: '#7c3aed', ink: '#ddd6fe', bg: '#0e0c14', be: '#151220', pn: 'rgba(22, 18, 34, 0.94)', ps: '#181425', ph: '#201a31', pe: '#241e38' },
+            crimson: { a: '#fb7185', st: '#e11d48', ink: '#fecdd3', bg: '#120c10', be: '#1a1217', pn: 'rgba(28, 19, 24, 0.94)', ps: '#1f151b', ph: '#281b23', pe: '#2c1e27' },
+            graphite: { a: '#94a3b8', st: '#64748b', ink: '#e2e8f0', bg: '#0c0d10', be: '#13151a', pn: 'rgba(20, 22, 27, 0.94)', ps: '#17191f', ph: '#1e2129', pe: '#222630' },
+            christmas: {
+              a: '#ef4444', st: '#b91c1c', ink: '#fde08e', bg: '#07120d', be: '#0d1e17', pn: 'rgba(13, 29, 22, 0.94)', ps: '#0f221a', ph: '#152e23', pe: '#193629',
+              fn: "'Lora', Georgia, 'Times New Roman', serif",
+              fd: "'Mountains of Christmas', 'Lora', Georgia, serif"
+            },
+            gta6: {
+              a: '#ff4da6', st: '#c026d3', ink: '#ffd6a5', bg: '#0c0814', be: '#140d22', pn: 'rgba(20, 13, 34, 0.94)', ps: '#170f26', ph: '#221638', pe: '#281a42',
+              fn: "'Chakra Petch', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
+              fd: "'Anton', 'Chakra Petch', Impact, sans-serif"
+            }
+          };
+          var vars = null;
+          var savedThemeRaw = localStorage.getItem('made3d_theme_config_v1');
+          if (savedThemeRaw) {
+            var parsedTheme = JSON.parse(savedThemeRaw);
+            var hexByte = function (v) { var s = Math.max(0, Math.min(255, Math.round(v))).toString(16); return s.length < 2 ? '0' + s : s; };
+            var toHex = function (rgb) { return '#' + hexByte(rgb[0]) + hexByte(rgb[1]) + hexByte(rgb[2]); };
+            var parseHex = function (raw) {
+              var s = String(raw || '').trim();
+              if (!s) return null;
+              if (s.charAt(0) !== '#') s = '#' + s;
+              if (/^#[0-9a-f]{6}$/i.test(s)) {
+                var n = parseInt(s.slice(1), 16);
+                return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+              }
+              if (/^#[0-9a-f]{3}$/i.test(s)) {
+                return [parseInt(s[1] + s[1], 16), parseInt(s[2] + s[2], 16), parseInt(s[3] + s[3], 16)];
+              }
+              return null;
+            };
+            var getLum = function (rgb) {
+              var lin = function (c) { var s = c / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); };
+              return 0.2126 * lin(rgb[0]) + 0.7152 * lin(rgb[1]) + 0.0722 * lin(rgb[2]);
+            };
+            var pid = parsedTheme && typeof parsedTheme.presetId === 'string' ? parsedTheme.presetId.trim() : '';
+            var p = presets[pid];
+            if (p) {
+              var prgb = parseHex(p.a);
+              vars = {
+                '--accent': p.a,
+                '--accent-strong': p.st,
+                '--accent-soft': 'rgba(' + prgb[0] + ', ' + prgb[1] + ', ' + prgb[2] + ', 0.16)',
+                '--accent-border': 'rgba(' + prgb[0] + ', ' + prgb[1] + ', ' + prgb[2] + ', 0.48)',
+                '--accent-ink': p.ink,
+                '--accent-contrast': getLum(prgb) > 0.36 ? '#111215' : '#f8fafc',
+                '--bg': p.bg,
+                '--bg-elev': p.be,
+                '--panel': p.pn,
+                '--panel-solid': p.ps,
+                '--panel-hover': p.ph,
+                '--panel-elev': p.pe,
+                '--font': p.fn || defaultFontUi,
+                '--font-display': p.fd || p.fn || defaultFontUi,
+                '--mono': p.mn || defaultFontMono
+              };
+              doc.dataset.themePreset = pid;
+            } else if (pid === 'custom') {
+              var crgb = parseHex(parsedTheme.customHex) || [245, 158, 11];
+              var rn = crgb[0] / 255, gn = crgb[1] / 255, bn = crgb[2] / 255;
+              var mx = Math.max(rn, gn, bn), mn = Math.min(rn, gn, bn), d = mx - mn;
+              var h = 0;
+              if (d > 1e-6) {
+                if (mx === rn) h = ((gn - bn) / d + (gn < bn ? 6 : 0)) * 60;
+                else if (mx === gn) h = ((bn - rn) / d + 2) * 60;
+                else h = ((rn - gn) / d + 4) * 60;
+              }
+              var s = mx <= 1e-6 ? 0 : d / mx, v = mx;
+              var hsv2rgb = function (hh, ss, vv) {
+                var c = vv * ss, x = c * (1 - Math.abs(((hh / 60) % 2) - 1)), m = vv - c, rp = 0, gp = 0, bp = 0;
+                if (hh < 60) { rp = c; gp = x; }
+                else if (hh < 120) { rp = x; gp = c; }
+                else if (hh < 180) { gp = c; bp = x; }
+                else if (hh < 240) { gp = x; bp = c; }
+                else if (hh < 300) { rp = x; bp = c; }
+                else { rp = c; bp = x; }
+                return [Math.round((rp + m) * 255), Math.round((gp + m) * 255), Math.round((bp + m) * 255)];
+              };
+              var mixHex = function (baseRgb, t) {
+                return toHex([baseRgb[0] + (crgb[0] - baseRgb[0]) * t, baseRgb[1] + (crgb[1] - baseRgb[1]) * t, baseRgb[2] + (crgb[2] - baseRgb[2]) * t]);
+              };
+              var psHex = mixHex([22, 24, 31], 0.06);
+              var psRgb = parseHex(psHex);
+              vars = {
+                '--accent': toHex(crgb),
+                '--accent-strong': toHex(hsv2rgb(h, Math.min(1, s * 1.05), Math.max(0.18, v * 0.8))),
+                '--accent-soft': 'rgba(' + crgb[0] + ', ' + crgb[1] + ', ' + crgb[2] + ', 0.16)',
+                '--accent-border': 'rgba(' + crgb[0] + ', ' + crgb[1] + ', ' + crgb[2] + ', 0.48)',
+                '--accent-ink': toHex(hsv2rgb(h, Math.max(0.18, s * 0.45), Math.max(0.92, v))),
+                '--accent-contrast': getLum(crgb) > 0.36 ? '#111215' : '#f8fafc',
+                '--bg': mixHex([13, 14, 18], 0.04),
+                '--bg-elev': mixHex([20, 22, 29], 0.055),
+                '--panel': 'rgba(' + psRgb[0] + ', ' + psRgb[1] + ', ' + psRgb[2] + ', 0.94)',
+                '--panel-solid': psHex,
+                '--panel-hover': mixHex([28, 31, 41], 0.08),
+                '--panel-elev': mixHex([30, 33, 43], 0.085),
+                '--font': defaultFontUi,
+                '--font-display': defaultFontUi,
+                '--mono': defaultFontMono
+              };
+              doc.dataset.themePreset = 'custom';
+            }
+            if (vars) {
+              for (var k in vars) doc.style.setProperty(k, vars[k]);
+            }
+          }
+          if (typeof document.querySelectorAll === 'function') {
+            var iconRaw = localStorage.getItem('made3d_app_icon_v1');
+            var iconCfg = iconRaw ? JSON.parse(iconRaw) : null;
+            var iconPreset = iconCfg && iconCfg.mode === 'preset' && presets[iconCfg.presetId] ? presets[iconCfg.presetId] : null;
+            var iconPal = iconPreset || (vars ? { bg: vars['--bg'], ink: vars['--accent-ink'], a: vars['--accent'], st: vars['--accent-strong'] } : presets.glassmorphism);
+            var iconSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Made3D Studio Beta"><defs><linearGradient id="madeIconGrad" x1="140" y1="120" x2="370" y2="390" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="' + iconPal.ink + '"/><stop offset="55%" stop-color="' + iconPal.a + '"/><stop offset="100%" stop-color="' + iconPal.st + '"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="' + iconPal.bg + '"/><rect x="2" y="2" width="508" height="508" rx="114" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="4"/><path d="M242,126 Q256,118 270,126 L360,178 Q374,186 374,202 V310 Q374,326 360,334 L270,386 Q256,394 242,386 L152,334 Q138,326 138,310 V202 Q138,186 152,178 Z" fill="url(#madeIconGrad)"/><path d="M138,194 L256,262 L374,194 M256,262 V394" fill="none" stroke="' + iconPal.bg + '" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+            var iconUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+            window.__made3dBootIconUri = iconUri;
+            var iconLinks = document.querySelectorAll('link[rel="icon"]');
+            for (var li = 0; li < iconLinks.length; li++) iconLinks[li].setAttribute('href', iconUri);
+            if (typeof document.querySelector === 'function' && vars && vars['--bg']) {
+              var themeMeta = document.querySelector('meta[name="theme-color"]');
+              if (themeMeta) themeMeta.setAttribute('content', vars['--bg']);
+            }
+          }
+        } catch (_) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="./pages/settings.css" />
+  </head>
+  <body>
+    <div id="app-boot-loader" class="app-boot-loader" role="status" aria-live="polite" aria-label="Cargando configuración">
+      <div class="boot-loader-card">
+        <div class="boot-loader-brand">
+          <img src="./public/icon.svg" alt="Made3D Studio Beta" class="boot-loader-logo" />
+          <div class="boot-loader-spinner" aria-hidden="true"></div>
+        </div>
+        <div class="boot-loader-title">Made3D Studio <span class="brand-beta-badge">Beta</span></div>
+        <div id="app-boot-loader-text" class="boot-loader-text">Verificando orientación y cargando configuración...</div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        try {
+          var msg = sessionStorage.getItem('made3d_transition_msg');
+          if (msg) {
+            var el = document.getElementById('app-boot-loader-text');
+            if (el) el.textContent = msg;
+          }
+          if (window.__made3dBootIconUri) {
+            var bootLogo = document.querySelector('#app-boot-loader .boot-loader-logo');
+            if (bootLogo) bootLogo.setAttribute('src', window.__made3dBootIconUri);
+          }
+        } catch (_) {}
+
+        var isPreload = String(window.location && window.location.search || '').indexOf('made3d_preload=1') !== -1;
+        if (isPreload) return;
+
+        var recoveryShown = false;
+        function notifyShellHostReady() {
+          try {
+            if (window.parent && window.parent !== window) {
+              var payload = {
+                type: 'made3d:shell-ready',
+                title: document.title || '',
+                url: (window.location && window.location.href) || ''
+              };
+              try {
+                window.parent.postMessage(payload, window.location.origin);
+              } catch (_) {
+                window.parent.postMessage(payload, '*');
+              }
+            }
+          } catch (_) {}
+        }
+
+        function dismissBootLoader() {
+          try {
+            window.__made3dBootCompleted = true;
+            if (window.__made3dBootWatchdogTimer) {
+              clearTimeout(window.__made3dBootWatchdogTimer);
+              window.__made3dBootWatchdogTimer = 0;
+            }
+          } catch (_) {}
+          try { document.documentElement.classList.remove('is-booting'); } catch (_) {}
+          var loader = document.getElementById('app-boot-loader');
+          if (loader) {
+            loader.hidden = true;
+            loader.classList.remove('is-leaving');
+          }
+          notifyShellHostReady();
+        }
+
+        function showBootRecovery(reasonText) {
+          if (window.__made3dBootCompleted) return;
+          if (!document.documentElement.classList.contains('is-booting')) return;
+          notifyShellHostReady();
+          var loader = document.getElementById('app-boot-loader');
+          var card = loader && loader.querySelector('.boot-loader-card');
+          var textEl = document.getElementById('app-boot-loader-text');
+          if (textEl) {
+            textEl.textContent = reasonText || 'La carga está tardando más de lo normal.';
+          }
+          if (!card || recoveryShown) return;
+          recoveryShown = true;
+          var actions = document.createElement('div');
+          actions.style.cssText = 'display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap;';
+          var retryBtn = document.createElement('button');
+          retryBtn.type = 'button';
+          retryBtn.textContent = 'Reintentar';
+          retryBtn.style.cssText = 'height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--accent,#f59e0b);background:var(--accent,#f59e0b);color:var(--accent-contrast,#111215);font-size:12px;font-weight:600;cursor:pointer;';
+          retryBtn.addEventListener('click', function () {
+            window.location.reload();
+          });
+          var continueBtn = document.createElement('button');
+          continueBtn.type = 'button';
+          continueBtn.textContent = 'Continuar';
+          continueBtn.style.cssText = 'height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--border-strong,rgba(255,255,255,0.2));background:transparent;color:var(--text,#eef0f4);font-size:12px;font-weight:600;cursor:pointer;';
+          continueBtn.addEventListener('click', dismissBootLoader);
+          actions.appendChild(retryBtn);
+          actions.appendChild(continueBtn);
+          card.appendChild(actions);
+        }
+
+        function onBootFailure(ev) {
+          if (window.__made3dBootCompleted) return;
+          if (!document.documentElement.classList.contains('is-booting')) return;
+          if (ev && ev.type === 'vite:preloadError' && typeof ev.preventDefault === 'function') {
+            ev.preventDefault();
+          }
+          showBootRecovery('No se pudo cargar la configuración correctamente.');
+        }
+
+        if (typeof window.addEventListener === 'function') {
+          window.addEventListener('error', onBootFailure, true);
+          window.addEventListener('unhandledrejection', onBootFailure);
+          window.addEventListener('vite:preloadError', onBootFailure);
+        }
+
+        if (typeof setTimeout === 'function') {
+          window.__made3dBootWatchdogTimer = setTimeout(function () {
+            if (!window.__made3dBootCompleted && document.documentElement.classList.contains('is-booting')) {
+              showBootRecovery('La carga está tardando más de lo normal.');
+            }
+          }, 9000);
+        }
+      })();
+    </script>
+
+    <div class="settings-shell">
+      <header class="settings-header">
+        <div class="settings-brand">
+          <img class="settings-logo" src="./public/icon.svg" alt="Made3D Studio Beta" />
+          <div class="settings-brand-text">
+            <span class="settings-title">Made3D Studio <span class="brand-beta-badge">Beta</span></span>
+            <span class="settings-subtitle" data-i18n="header.subtitle">Configuración</span>
+          </div>
+        </div>
+
+        <div class="settings-header-actions">
+          <button
+            type="button"
+            id="btn-pwa-install"
+            class="hub-btn"
+            title="Instalar Made3D Studio Beta como aplicación"
+            hidden
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span data-pwa-install-label data-i18n="header.install">Instalar app</span>
+          </button>
+          <a id="btn-settings-projects" href="./index.html" class="hub-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+            <span data-i18n="header.projects">Proyectos</span>
+          </a>
+          <a id="btn-settings-studio" href="./studio.html" class="hub-btn is-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+              <line x1="12" y1="22.08" x2="12" y2="12" />
+            </svg>
+            <span class="hub-btn-label-hide-sm" data-i18n="header.studio">Ir al estudio</span>
+          </a>
+        </div>
+      </header>
+
+      <div class="settings-workspace">
+        <aside class="settings-sidebar" aria-label="Secciones de configuración">
+          <div class="settings-sidebar-label" data-i18n="sidebar.label">Secciones</div>
+          <nav class="settings-nav" role="tablist" aria-orientation="vertical">
+            <button
+              type="button"
+              id="tab-preferencias"
+              class="settings-nav-item is-active"
+              role="tab"
+              aria-selected="true"
+              aria-controls="section-preferencias"
+              data-settings-section="preferencias"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6" />
+              </svg>
+              <span data-i18n="nav.preferencias">Preferencias</span>
+            </button>
+
+            <button
+              type="button"
+              id="tab-tema"
+              class="settings-nav-item"
+              role="tab"
+              aria-selected="false"
+              aria-controls="section-tema"
+              data-settings-section="tema"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none" />
+                <circle cx="7.8" cy="10.5" r="1.2" fill="currentColor" stroke="none" />
+                <circle cx="16.2" cy="10.5" r="1.2" fill="currentColor" stroke="none" />
+                <circle cx="9.2" cy="15.2" r="1.2" fill="currentColor" stroke="none" />
+                <circle cx="14.8" cy="15.2" r="1.2" fill="currentColor" stroke="none" />
+              </svg>
+              <span data-i18n="nav.tema">Tema</span>
+            </button>
+
+            <button
+              type="button"
+              id="tab-editor"
+              class="settings-nav-item"
+              role="tab"
+              aria-selected="false"
+              aria-controls="section-editor"
+              data-settings-section="editor"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <rect x="3" y="4" width="18" height="16" rx="2.5" />
+                <path d="M9 4v16M9 14h12" />
+              </svg>
+              <span data-i18n="nav.editor">Editor</span>
+            </button>
+
+            <button
+              type="button"
+              id="tab-informacion"
+              class="settings-nav-item"
+              role="tab"
+              aria-selected="false"
+              aria-controls="section-informacion"
+              data-settings-section="informacion"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 16v-4" />
+                <circle cx="12" cy="8" r="1" fill="currentColor" stroke="none" />
+              </svg>
+              <span data-i18n="nav.informacion">Información</span>
+            </button>
+          </nav>
+        </aside>
+
+        <main class="settings-content">
+          <!-- Sección 1: Preferencias -->
+          <section
+            id="section-preferencias"
+            class="settings-panel"
+            role="tabpanel"
+            aria-labelledby="tab-preferencias"
+            data-settings-panel="preferencias"
+          >
+            <div class="settings-panel-head">
+              <div>
+                <h1 class="settings-panel-title" data-i18n="pref.title">Preferencias</h1>
+                <p class="settings-panel-desc" data-i18n="pref.desc">Ajustes generales de pantalla, orientación, almacenamiento e idioma de Made3D.</p>
+              </div>
+            </div>
+
+            <div class="pref-subnav" role="tablist" aria-label="Subsecciones de preferencias">
+              <button
+                type="button"
+                id="btn-pref-sub-orientacion"
+                class="pref-subnav-btn is-active"
+                role="tab"
+                aria-selected="true"
+                aria-controls="pref-pane-orientacion"
+                data-pref-tab="orientacion"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <rect x="6" y="3" width="12" height="18" rx="2.2" />
+                  <path d="M12 17.5h.01" />
+                </svg>
+                <span data-i18n="pref.tab.orientacion">Pantalla y orientación</span>
+              </button>
+
+              <button
+                type="button"
+                id="btn-pref-sub-almacenamiento"
+                class="pref-subnav-btn"
+                role="tab"
+                aria-selected="false"
+                aria-controls="pref-pane-almacenamiento"
+                data-pref-tab="almacenamiento"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4.2l2 2.2h6.8A2.5 2.5 0 0 1 21 8.7v8.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z" />
+                </svg>
+                <span data-i18n="pref.tab.almacenamiento">Almacenamiento</span>
+              </button>
+
+              <button
+                type="button"
+                id="btn-pref-sub-idioma"
+                class="pref-subnav-btn"
+                role="tab"
+                aria-selected="false"
+                aria-controls="pref-pane-idioma"
+                data-pref-tab="idioma"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 0 0 18M12 3a14 14 0 0 1 0 18" />
+                </svg>
+                <span data-i18n="pref.tab.idioma">Idioma</span>
+              </button>
+            </div>
+
+            <!-- Subsección: Orientación -->
+            <div
+              id="pref-pane-orientacion"
+              class="pref-subpane"
+              role="tabpanel"
+              aria-labelledby="btn-pref-sub-orientacion"
+              data-pref-pane="orientacion"
+            >
+              <article class="settings-card settings-accordion" data-accordion-group="pref-orientacion" data-accordion-item="display">
+                <button
+                  type="button"
+                  class="settings-card-head settings-accordion-trigger"
+                  aria-expanded="false"
+                  aria-controls="acc-pref-display"
+                >
+                  <div>
+                    <h2 class="settings-card-title" data-i18n="pref.display.title">Modo de pantalla</h2>
+                    <p class="settings-card-subtitle" data-i18n="pref.display.sub">Elige entre vista normal del navegador o pantalla completa inmersiva.</p>
+                  </div>
+                  <div class="settings-accordion-meta">
+                    <span id="pref-display-state" class="settings-badge">Normal</span>
+                    <svg class="settings-accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </div>
+                </button>
+
+                <div id="acc-pref-display" class="settings-accordion-body" hidden>
+                  <div class="settings-mode-switch" role="group" aria-label="Modo de pantalla">
+                    <button type="button" id="btn-pref-display-normal" class="settings-mode-btn is-active" aria-pressed="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <rect x="3" y="4" width="18" height="16" rx="2" />
+                        <path d="M3 8.5h18" />
+                      </svg>
+                      <div class="settings-mode-copy">
+                        <strong data-i18n="pref.display.normal.title">Normal</strong>
+                        <small data-i18n="pref.display.normal.desc">Vista estándar sin el aviso de Google Chrome</small>
+                      </div>
+                    </button>
+
+                    <button type="button" id="btn-pref-display-fullscreen" class="settings-mode-btn" aria-pressed="false">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+                      </svg>
+                      <div class="settings-mode-copy">
+                        <strong data-i18n="pref.display.full.title">Pantalla completa</strong>
+                        <small data-i18n="pref.display.full.desc">Oculta la barra del navegador y ocupa toda la pantalla</small>
+                      </div>
+                    </button>
+                  </div>
+
+                  <p id="pref-display-hint" class="settings-hint" data-i18n="pref.display.hint">
+                    En modo normal no aparece el aviso de pantalla completa de Google Chrome. Si prefieres ocultar la barra del navegador, activa Pantalla completa.
+                  </p>
+                </div>
+              </article>
+
+              <article class="settings-card settings-accordion" data-accordion-group="pref-orientacion" data-accordion-item="orient">
+                <button
+                  type="button"
+                  class="settings-card-head settings-accordion-trigger"
+                  aria-expanded="false"
+                  aria-controls="acc-pref-orient"
+                >
+                  <div>
+                    <h2 class="settings-card-title" data-i18n="pref.orient.title">Orientación de la aplicación</h2>
+                    <p class="settings-card-subtitle" data-i18n="pref.orient.sub">
+                      Cambia entre vista vertical u horizontal nativa en teléfonos móviles.
+                    </p>
+                  </div>
+                  <div class="settings-accordion-meta">
+                    <span id="pref-orient-state" class="settings-badge">Vertical</span>
+                    <svg class="settings-accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </div>
+                </button>
+
+                <div id="acc-pref-orient" class="settings-accordion-body" hidden>
+                  <div class="settings-mode-switch" role="group" aria-label="Orientación de la aplicación">
+                    <button type="button" id="btn-pref-orient-vertical" class="settings-mode-btn is-active" aria-pressed="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
+                        <line x1="10" y1="18.5" x2="14" y2="18.5" stroke-linecap="round" />
+                      </svg>
+                      <div class="settings-mode-copy">
+                        <strong data-i18n="pref.orient.vertical.title">Vertical</strong>
+                        <small data-i18n="pref.orient.vertical.desc">Vista estándar de arriba hacia abajo</small>
+                      </div>
+                    </button>
+
+                    <button type="button" id="btn-pref-orient-horizontal" class="settings-mode-btn" aria-pressed="false">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <rect x="2.5" y="6" width="19" height="12" rx="2.5" />
+                        <line x1="18.5" y1="10" x2="18.5" y2="14" stroke-linecap="round" />
+                      </svg>
+                      <div class="settings-mode-copy">
+                        <strong data-i18n="pref.orient.horizontal.title">Horizontal</strong>
+                        <small data-i18n="pref.orient.horizontal.desc">Gira la PWA nativamente a horizontal</small>
+                      </div>
+                    </button>
+                  </div>
+
+                  <p id="pref-orient-hint" class="settings-hint">
+                    En laptops y escritorio la vista permanece estándar. El cambio entre horizontal y vertical solo se habilita en teléfonos móviles.
+                  </p>
+                </div>
+              </article>
+
+              <article class="settings-card settings-accordion" data-accordion-group="pref-orientacion" data-accordion-item="corners">
+                <button
+                  type="button"
+                  class="settings-card-head settings-accordion-trigger"
+                  aria-expanded="false"
+                  aria-controls="acc-pref-corners"
+                >
+                  <div>
+                    <h2 class="settings-card-title" data-i18n="pref.corners.title">Esquinas de la pantalla</h2>
+                    <p class="settings-card-subtitle" data-i18n="pref.corners.sub">
+                      Activa márgenes de seguridad en los bordes si tu teléfono tiene esquinas redondeadas.
+                    </p>
+                  </div>
+                  <div class="settings-accordion-meta">
+                    <span id="pref-corners-state" class="settings-badge">Sin definir</span>
+                    <svg class="settings-accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </div>
+                </button>
+
+                <div id="acc-pref-corners" class="settings-accordion-body" hidden>
+                  <div class="settings-mode-switch" role="group" aria-label="Tipo de esquinas de la pantalla">
+                    <button type="button" id="btn-pref-corners-rounded" class="settings-mode-btn" aria-pressed="false">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <rect x="4" y="3" width="16" height="18" rx="5" />
+                        <path d="M9 7.5h6M9 16.5h6" stroke-linecap="round" />
+                      </svg>
+                      <div class="settings-mode-copy">
+                        <strong data-i18n="pref.corners.rounded.title">Redondeadas</strong>
+                        <small data-i18n="pref.corners.rounded.desc">Margen extra para alcanzar botones en esquinas</small>
+                      </div>
+                    </button>
+
+                    <button type="button" id="btn-pref-corners-square" class="settings-mode-btn" aria-pressed="false">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <rect x="4" y="3" width="16" height="18" rx="0.5" />
+                        <path d="M9 7.5h6M9 16.5h6" stroke-linecap="round" />
+                      </svg>
+                      <div class="settings-mode-copy">
+                        <strong data-i18n="pref.corners.square.title">Cuadradas</strong>
+                        <small data-i18n="pref.corners.square.desc">Sin margen extra en las esquinas</small>
+                      </div>
+                    </button>
+                  </div>
+
+                  <p id="pref-corners-hint" class="settings-hint" data-i18n="pref.corners.hint">
+                    Esta opción se recuerda automáticamente en el Gestor, el Estudio y Configuración.
+                  </p>
+                </div>
+              </article>
+            </div>
+
+            <!-- Subsección: Almacenamiento -->
+            <div
+              id="pref-pane-almacenamiento"
+              class="pref-subpane"
+              role="tabpanel"
+              aria-labelledby="btn-pref-sub-almacenamiento"
+              data-pref-pane="almacenamiento"
+              hidden
+            >
+              <article class="settings-card settings-accordion" data-accordion-group="pref-almacenamiento" data-accordion-item="location">
+                <button
+                  type="button"
+                  class="settings-card-head settings-accordion-trigger"
+                  aria-expanded="false"
+                  aria-controls="acc-pref-storage-loc"
+                >
+                  <div>
+                    <h2 class="settings-card-title" data-i18n="pref.storage.title">Ubicación de almacenamiento</h2>
+                    <p class="settings-card-subtitle" data-i18n="pref.storage.sub">Elige dónde guardar proyectos, controles, exportaciones y Mis cosas.</p>
+                  </div>
+                  <div class="settings-accordion-meta">
+                    <span id="pref-storage-badge" class="settings-badge">Navegador</span>
+                    <svg class="settings-accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </div>
+                </button>
+
+                <div id="acc-pref-storage-loc" class="settings-accordion-body" hidden>
+                  <div class="settings-mode-switch" role="group" aria-label="Modo de almacenamiento">
+                    <button type="button" id="btn-storage-mode-browser" class="settings-mode-btn is-active" aria-pressed="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 0 0 18M12 3a14 14 0 0 1 0 18" />
+                      </svg>
+                      <div class="settings-mode-copy">
+                        <strong data-i18n="pref.storage.browser.title">En el navegador</strong>
+                        <small data-i18n="pref.storage.browser.desc">Guarda proyectos, controles, Mis cosas y exportaciones dentro del navegador</small>
+                      </div>
+                    </button>
+
+                    <button type="button" id="btn-storage-mode-folder" class="settings-mode-btn" aria-pressed="false">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4.2l2 2.2h6.8A2.5 2.5 0 0 1 21 8.7v8.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z" />
+                      </svg>
+                      <div class="settings-mode-copy">
+                        <strong data-i18n="pref.storage.folder.title">Carpeta del dispositivo (Recomendado)</strong>
+                        <small data-i18n="pref.storage.folder.desc">Organiza todo en carpetas reales elegidas por ti</small>
+                      </div>
+                    </button>
+                  </div>
+
+                  <p id="pref-storage-hint" class="settings-hint" data-i18n="pref.storage.hint">
+                    Se recomienda elegir una carpeta del dispositivo para crear las subcarpetas proyectos/, controles/, exportaciones/ y Mis cosas/, aunque también puedes guardar todo en el navegador.
+                  </p>
+                </div>
+              </article>
+
+              <article id="pref-storage-folder-card" class="settings-card settings-accordion" data-accordion-group="pref-almacenamiento" data-accordion-item="folder" hidden>
+                <button
+                  type="button"
+                  class="settings-card-head settings-accordion-trigger"
+                  aria-expanded="false"
+                  aria-controls="acc-pref-storage-folder"
+                >
+                  <div>
+                    <h2 id="pref-storage-folder-title" class="settings-card-title">Carpeta del dispositivo</h2>
+                    <p id="pref-storage-folder-subtitle" class="settings-card-subtitle" data-i18n="pref.storage.folderCard.sub">Selecciona una carpeta donde crear y organizar los archivos de Made3D.</p>
+                  </div>
+                  <div class="settings-accordion-meta">
+                    <span id="pref-storage-perm-badge" class="settings-badge">Pendiente</span>
+                    <svg class="settings-accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </div>
+                </button>
+
+                <div id="acc-pref-storage-folder" class="settings-accordion-body" hidden>
+                  <div class="pref-storage-actions">
+                    <button type="button" id="btn-storage-pick-folder" class="hub-btn is-primary">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4.2l2 2.2h6.8A2.5 2.5 0 0 1 21 8.7v8.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z" />
+                      </svg>
+                      <span id="btn-storage-pick-label">Elegir carpeta</span>
+                    </button>
+
+                    <a
+                      id="btn-storage-open-standalone"
+                      class="hub-btn is-primary"
+                      href="./settings.html?section=preferencias&pref=almacenamiento"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      hidden
+                    >
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                        <polyline points="15 3 21 3 21 9" />
+                        <line x1="10" y1="14" x2="21" y2="3" />
+                      </svg>
+                      <span data-i18n="pref.storage.openStandalone">Abrir en pestaña nueva</span>
+                    </a>
+
+                    <button type="button" id="btn-storage-copy-url" class="hub-btn" hidden>
+                      <span data-i18n="pref.storage.copyUrl">Copiar enlace</span>
+                    </button>
+
+                    <button type="button" id="btn-storage-reauth" class="hub-btn" hidden>
+                      <span data-i18n="pref.storage.reauth">Autorizar acceso</span>
+                    </button>
+
+                    <button type="button" id="btn-storage-sync" class="hub-btn" hidden>
+                      <span data-i18n="pref.storage.sync">Verificar carpetas y sincronizar</span>
+                    </button>
+                  </div>
+
+                  <div class="pref-subfolder-list" aria-label="Carpetas requeridas en el dispositivo">
+                    <div class="pref-subfolder-row">
+                      <div class="pref-subfolder-info">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                          <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4.2l2 2.2h6.8A2.5 2.5 0 0 1 21 8.7v8.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z" />
+                        </svg>
+                        <div>
+                          <strong>proyectos/</strong>
+                          <small>Escenas y proyectos guardados (.made3d)</small>
+                        </div>
+                      </div>
+                      <span id="pref-sub-status-proyectos" class="pref-sub-pill">Pendiente</span>
+                    </div>
+
+                    <div class="pref-subfolder-row">
+                      <div class="pref-subfolder-info">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                          <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4.2l2 2.2h6.8A2.5 2.5 0 0 1 21 8.7v8.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z" />
+                        </svg>
+                        <div>
+                          <strong>controles/</strong>
+                          <small>Perfiles de controles horizontal y vertical (.json)</small>
+                        </div>
+                      </div>
+                      <span id="pref-sub-status-controles" class="pref-sub-pill">Pendiente</span>
+                    </div>
+
+                    <div class="pref-subfolder-row">
+                      <div class="pref-subfolder-info">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                          <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4.2l2 2.2h6.8A2.5 2.5 0 0 1 21 8.7v8.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z" />
+                        </svg>
+                        <div>
+                          <strong>exportaciones/</strong>
+                          <small>Modelos 3D (.glb, .gltf, .obj), capturas y videos</small>
+                        </div>
+                      </div>
+                      <span id="pref-sub-status-exportaciones" class="pref-sub-pill">Pendiente</span>
+                    </div>
+
+                    <div class="pref-subfolder-row">
+                      <div class="pref-subfolder-info">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                          <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4.2l2 2.2h6.8A2.5 2.5 0 0 1 21 8.7v8.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z" />
+                        </svg>
+                        <div>
+                          <strong>Mis cosas/</strong>
+                          <small>Modelos, carpetas, huesos y texturas reutilizables (.m3dthing.json)</small>
+                        </div>
+                      </div>
+                      <span id="pref-sub-status-miscosas" class="pref-sub-pill">Pendiente</span>
+                    </div>
+                  </div>
+
+                  <p id="pref-storage-sync-note" class="settings-hint" hidden></p>
+                </div>
+              </article>
+            </div>
+
+            <!-- Subsección: Idioma -->
+            <div
+              id="pref-pane-idioma"
+              class="pref-subpane"
+              role="tabpanel"
+              aria-labelledby="btn-pref-sub-idioma"
+              data-pref-pane="idioma"
+              hidden
+            >
+              <article class="settings-card">
+                <div class="settings-card-head">
+                  <div>
+                    <h2 class="settings-card-title" data-i18n="pref.lang.title">Idioma de la interfaz</h2>
+                    <p class="settings-card-subtitle" data-i18n="pref.lang.sub">Elige el idioma en el que quieres usar Made3D Studio Beta.</p>
+                  </div>
+                  <span id="pref-lang-state" class="settings-badge" data-i18n="pref.lang.badge">Español</span>
+                </div>
+
+                <div class="settings-mode-switch" role="group" aria-label="Idioma de la interfaz">
+                  <button type="button" id="btn-pref-lang-es" class="settings-mode-btn is-active" aria-pressed="true" data-lang-option="es">
+                    <span class="settings-lang-code" aria-hidden="true">ES</span>
+                    <div class="settings-mode-copy">
+                      <strong data-i18n="pref.lang.es.title">Español</strong>
+                      <small data-i18n="pref.lang.es.desc">Idioma original de Made3D Studio Beta</small>
+                    </div>
+                  </button>
+
+                  <button type="button" id="btn-pref-lang-en" class="settings-mode-btn" aria-pressed="false" data-lang-option="en">
+                    <span class="settings-lang-code" aria-hidden="true">EN</span>
+                    <div class="settings-mode-copy">
+                      <strong data-i18n="pref.lang.en.title">Inglés</strong>
+                      <small data-i18n="pref.lang.en.desc">Interfaz en inglés (English)</small>
+                    </div>
+                  </button>
+                </div>
+
+                <p id="pref-lang-hint" class="settings-hint" data-i18n="pref.lang.hint">
+                  El idioma seleccionado se guarda automáticamente en este dispositivo. Por ahora están disponibles Español e Inglés.
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <!-- Sección 2: Tema -->
+          <section
+            id="section-tema"
+            class="settings-panel"
+            role="tabpanel"
+            aria-labelledby="tab-tema"
+            data-settings-panel="tema"
+            hidden
+          >
+            <div class="settings-panel-head">
+              <div>
+                <h1 class="settings-panel-title" data-i18n="theme.title">Tema</h1>
+                <p class="settings-panel-desc" data-i18n="theme.desc">Elige una paleta predefinida para el editor o crea tu propio color con el círculo cromático.</p>
+              </div>
+              <button type="button" id="btn-theme-reset" class="hub-btn" data-i18n="theme.reset">Restablecer</button>
+            </div>
+
+            <div class="settings-accordion-list">
+              <article class="settings-card settings-accordion" data-accordion-group="tema" data-accordion-item="presets">
+                <button
+                  type="button"
+                  class="settings-card-head settings-accordion-trigger"
+                  aria-expanded="false"
+                  aria-controls="acc-theme-presets"
+                >
+                  <div>
+                    <h2 class="settings-card-title" data-i18n="theme.presets.title">Temas para el editor</h2>
+                    <p class="settings-card-subtitle" data-i18n="theme.presets.sub">Se aplican al instante en el gestor, estudio y configuración.</p>
+                  </div>
+                  <div class="settings-accordion-meta">
+                    <span id="theme-active-badge" class="settings-badge">Ámbar Studio</span>
+                    <svg class="settings-accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </div>
+                </button>
+
+                <div id="acc-theme-presets" class="settings-accordion-body" hidden>
+                  <div id="theme-presets-grid" class="theme-presets-grid" role="radiogroup" aria-label="Temas predefinidos"></div>
+
+                  <div class="theme-preview-box">
+                    <div class="theme-preview-head">
+                      <span data-i18n="theme.preview.title">Vista previa rápida</span>
+                      <span id="theme-preview-hex" class="theme-hex-chip">#F59E0B</span>
+                    </div>
+                    <div class="theme-preview-controls">
+                      <span class="theme-preview-pill" data-i18n="theme.preview.btn">Botón activo</span>
+                      <span class="theme-preview-tag" data-i18n="theme.preview.tag">Selección 3D</span>
+                      <span class="theme-preview-bar"><i></i></span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="settings-card settings-accordion theme-custom-card" data-accordion-group="tema" data-accordion-item="custom">
+                <button
+                  type="button"
+                  class="settings-card-head settings-accordion-trigger"
+                  aria-expanded="false"
+                  aria-controls="acc-theme-custom"
+                >
+                  <div>
+                    <h2 class="settings-card-title" data-i18n="theme.custom.title">Color personalizado</h2>
+                    <p class="settings-card-subtitle" data-i18n="theme.custom.sub">Círculo cromático HSV de Made3D.</p>
+                  </div>
+                  <div class="settings-accordion-meta">
+                    <span class="settings-badge">HSV</span>
+                    <svg class="settings-accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </div>
+                </button>
+
+                <div id="acc-theme-custom" class="settings-accordion-body" hidden>
+                  <div class="theme-wheel-stage">
+                    <div id="theme-color-wheel-wrap" class="paint-color-wheel-wrap" aria-label="Círculo cromático de color del tema">
+                      <canvas id="theme-color-wheel" class="paint-color-wheel" width="176" height="176"></canvas>
+                      <span id="theme-wheel-cursor" class="paint-wheel-cursor"></span>
+                    </div>
+
+                    <div class="theme-wheel-controls">
+                      <div class="theme-slider-row">
+                        <div class="theme-slider-labels">
+                          <span data-i18n="theme.custom.brightness">Brillo</span>
+                          <span id="theme-color-value-num" class="theme-mono-num">100%</span>
+                        </div>
+                        <input
+                          type="range"
+                          id="theme-color-value"
+                          class="paint-value-range"
+                          min="25"
+                          max="100"
+                          step="1"
+                          value="100"
+                          aria-label="Brillo del color del tema"
+                        />
+                      </div>
+
+                      <div class="theme-hex-row">
+                        <span id="theme-wheel-swatch" class="paint-wheel-swatch" aria-hidden="true"></span>
+                        <input
+                          type="text"
+                          id="theme-hex-input"
+                          class="modal-input theme-hex-input"
+                          value="#F59E0B"
+                          maxlength="7"
+                          autocomplete="off"
+                          autocorrect="off"
+                          autocapitalize="off"
+                          spellcheck="false"
+                          writingsuggestions="false"
+                          data-vk-mode="hex"
+                          data-vk-label="Color del tema (HEX)"
+                          aria-label="Código HEX del tema"
+                        />
+                      </div>
+
+                      <div id="theme-palette-grid" class="theme-swatch-row" aria-label="Colores rápidos"></div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="settings-card settings-accordion" data-accordion-group="tema" data-accordion-item="icon">
+                <button
+                  type="button"
+                  class="settings-card-head settings-accordion-trigger"
+                  aria-expanded="false"
+                  aria-controls="acc-theme-icon"
+                >
+                  <div>
+                    <h2 class="settings-card-title" data-i18n="theme.icon.title">Icono de la app</h2>
+                    <p class="settings-card-subtitle" data-i18n="theme.icon.sub">Cambia según el tema o elige uno de los colores de Made3D.</p>
+                  </div>
+                  <div class="settings-accordion-meta">
+                    <span id="theme-icon-active-badge" class="settings-badge">Según el tema</span>
+                    <svg class="settings-accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </div>
+                </button>
+
+                <div id="acc-theme-icon" class="settings-accordion-body" hidden>
+                  <div class="theme-icon-preview-box">
+                    <div class="theme-icon-preview-main">
+                      <div class="theme-icon-preview-sizes">
+                        <img id="theme-icon-preview-lg" class="theme-icon-preview-lg" src="./public/icon.svg" width="52" height="52" alt="Vista previa del icono" />
+                        <img id="theme-icon-preview-sm" class="theme-icon-preview-sm" src="./public/icon.svg" width="24" height="24" alt="Vista previa favicon" />
+                      </div>
+                      <div class="theme-icon-preview-copy">
+                        <strong data-i18n="theme.icon.previewTitle">Icono activo de la aplicación</strong>
+                        <small id="theme-icon-preview-state">Según el tema · #F59E0B</small>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div id="theme-icon-grid" class="theme-icon-grid" role="radiogroup" aria-label="Color del icono de Made3D"></div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Sección 3: Editor -->
+          <section
+            id="section-editor"
+            class="settings-panel"
+            role="tabpanel"
+            aria-labelledby="tab-editor"
+            data-settings-panel="editor"
+            hidden
+          >
+            <div class="settings-panel-head">
+              <div>
+                <h1 class="settings-panel-title" data-i18n="editor.title">Editor</h1>
+                <p class="settings-panel-desc" data-i18n="editor.desc">Administra el modo de distribución y los perfiles de controles del estudio.</p>
+              </div>
+            </div>
+
+            <article id="editor-studio-layout-card" class="settings-card settings-accordion" data-accordion-group="editor" data-accordion-item="layout">
+              <button
+                type="button"
+                class="settings-card-head settings-accordion-trigger"
+                aria-expanded="false"
+                aria-controls="acc-editor-layout"
+              >
+                <div>
+                  <h2 class="settings-card-title" data-i18n="editor.mode.title">Modo del editor</h2>
+                  <p class="settings-card-subtitle" data-i18n="editor.mode.sub">Elige la distribución del estudio que quieres abrir y personalizar.</p>
+                </div>
+                <div class="settings-accordion-meta">
+                  <span id="editor-layout-state" class="settings-badge">Horizontal</span>
+                  <svg class="settings-accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </div>
+              </button>
+
+              <div id="acc-editor-layout" class="settings-accordion-body" hidden>
+                <div class="settings-mode-switch" role="group" aria-label="Modo de distribución del editor">
+                  <button type="button" id="btn-editor-layout-horizontal" class="settings-mode-btn is-active" aria-pressed="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                      <rect x="3" y="7" width="18" height="10" rx="2" />
+                      <path d="M7.5 9.5v5M16.5 9.5v5" />
+                    </svg>
+                    <div class="settings-mode-copy">
+                      <strong data-i18n="editor.mode.h.title">Modo horizontal</strong>
+                      <small data-i18n="editor.mode.h.desc">Ver controles de laptop y móvil horizontal</small>
+                    </div>
+                  </button>
+
+                  <button type="button" id="btn-editor-layout-vertical" class="settings-mode-btn" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                      <rect x="7" y="3" width="10" height="18" rx="2" />
+                      <path d="M9.5 7.5h5M9.5 16.5h5" />
+                    </svg>
+                    <div class="settings-mode-copy">
+                      <strong data-i18n="editor.mode.v.title">Modo vertical</strong>
+                      <small data-i18n="editor.mode.v.desc">Ver controles exclusivos de teléfonos</small>
+                    </div>
+                  </button>
+                </div>
+
+                <p id="editor-layout-hint" class="settings-hint">
+                  Tu laptop usa pantalla apaisada, así que toma la configuración Horizontal (el modo vertical es exclusivo para teléfonos). Elige un modo para ver y administrar sus controles personalizados.
+                </p>
+              </div>
+            </article>
+
+            <article id="editor-studio-profiles-card" class="settings-card settings-accordion editor-profiles-card" data-accordion-group="editor" data-accordion-item="profiles">
+              <button
+                type="button"
+                class="settings-card-head settings-accordion-trigger"
+                aria-expanded="false"
+                aria-controls="acc-editor-profiles"
+              >
+                <div>
+                  <h2 id="editor-profiles-title" class="settings-card-title" data-i18n="editor.profiles.title">Controles personalizados · Modo horizontal</h2>
+                  <p id="editor-profiles-subtitle" class="settings-card-subtitle" data-i18n="editor.profiles.sub">
+                    Crea, renombra, exporta o edita visualmente los controles de este modo.
+                  </p>
+                </div>
+                <div class="settings-accordion-meta">
+                  <svg class="settings-accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </div>
+              </button>
+
+              <div id="acc-editor-profiles" class="settings-accordion-body" hidden>
+                <div class="editor-profiles-actions">
+                  <button type="button" id="btn-editor-new-profile" class="hub-btn is-primary" data-i18n="editor.profiles.new">
+                    + Nuevo
+                  </button>
+                  <button type="button" id="btn-editor-import-profile" class="hub-btn" data-i18n="editor.profiles.import">
+                    Importar
+                  </button>
+                  <button type="button" id="btn-editor-reset-all" class="hub-btn is-danger" data-i18n="editor.profiles.resetAll">
+                    Restablecer todo
+                  </button>
+                </div>
+
+                <div id="editor-profiles-grid" class="editor-profiles-grid" role="list"></div>
+              </div>
+            </article>
+
+            <article id="editor-factory-reset-card" class="settings-card settings-accordion editor-reset-card" data-accordion-group="editor" data-accordion-item="reset">
+              <button
+                type="button"
+                class="settings-card-head settings-accordion-trigger"
+                aria-expanded="false"
+                aria-controls="acc-editor-reset"
+              >
+                <div>
+                  <h2 class="settings-card-title" data-i18n="editor.reset.title">Restablecer editor</h2>
+                  <p class="settings-card-subtitle" data-i18n="editor.reset.sub">
+                    Elige qué datos reiniciar a valores de fábrica: preferencias del estudio, controles personalizados, tema, tutoriales, pantalla o borrar proyectos guardados.
+                  </p>
+                </div>
+                <div class="settings-accordion-meta">
+                  <svg class="settings-accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </div>
+              </button>
+
+              <div id="acc-editor-reset" class="settings-accordion-body" hidden>
+                <div class="editor-reset-actions">
+                  <button type="button" id="btn-editor-open-reset-modal" class="hub-btn is-danger" data-i18n="editor.reset.btn">
+                    Restablecer editor...
+                  </button>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- Sección 4: Información -->
+          <section
+            id="section-informacion"
+            class="settings-panel"
+            role="tabpanel"
+            aria-labelledby="tab-informacion"
+            data-settings-panel="informacion"
+            hidden
+          >
+            <div class="settings-panel-head">
+              <div>
+                <h1 class="settings-panel-title" data-i18n="info.title">Información</h1>
+                <p class="settings-panel-desc" data-i18n="info.desc">Créditos, autoría y detalles técnicos de Made3D Studio Beta.</p>
+              </div>
+            </div>
+
+            <article class="settings-card settings-accordion info-hero-card" data-accordion-group="informacion" data-accordion-item="about">
+              <button
+                type="button"
+                class="settings-card-head settings-accordion-trigger"
+                aria-expanded="false"
+                aria-controls="acc-info-about"
+              >
+                <div>
+                  <h2 class="settings-card-title" data-i18n="info.hero.title">Acerca de Made3D Studio</h2>
+                  <p class="settings-card-subtitle" data-i18n="info.hero.sub">Autoría, versión actual y repositorio oficial.</p>
+                </div>
+                <div class="settings-accordion-meta">
+                  <span id="info-app-version" class="settings-badge">v0.1.0 Beta</span>
+                  <svg class="settings-accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </div>
+              </button>
+
+              <div id="acc-info-about" class="settings-accordion-body" hidden>
+                <div class="info-hero-row">
+                  <div class="info-brand-mark">
+                    <img src="./public/icon.svg" alt="Logo de Made3D Studio Beta" />
+                  </div>
+                  <div class="info-hero-copy">
+                    <div class="info-hero-title-row">
+                      <h3 class="settings-card-title">Made3D Studio <span class="brand-beta-badge">Beta</span></h3>
+                    </div>
+                    <p class="settings-card-subtitle">
+                      Creado por <strong class="info-creator-name">Entertainment-oi</strong> · Estudio 3D en tiempo real en fase Beta para WebGPU y WebGL2.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="info-creator-banner">
+                  <div class="info-creator-meta">
+                    <span class="info-creator-label" data-i18n="info.creator.label">Creador</span>
+                    <strong class="info-creator-handle">Entertainment-oi</strong>
+                    <span class="info-creator-repo" data-i18n="info.creator.repo">Repositorio: Entertainment-oi/Made-3D</span>
+                  </div>
+                  <button type="button" id="btn-info-copy-creator" class="hub-btn is-sm" data-i18n="info.copyCreator">
+                    Copiar usuario
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article class="settings-card settings-accordion" data-accordion-group="informacion" data-accordion-item="details">
+              <button
+                type="button"
+                class="settings-card-head settings-accordion-trigger"
+                aria-expanded="false"
+                aria-controls="acc-info-details"
+              >
+                <div>
+                  <h2 class="settings-card-title" data-i18n="info.details.title">Detalles del proyecto</h2>
+                  <p class="settings-card-subtitle" data-i18n="info.details.sub">Resumen de arquitectura y capacidades integradas en la aplicación.</p>
+                </div>
+                <div class="settings-accordion-meta">
+                  <span class="settings-badge">WebGPU · WebGL2</span>
+                  <svg class="settings-accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </div>
+              </button>
+
+              <div id="acc-info-details" class="settings-accordion-body" hidden>
+                <div class="info-meta-grid">
+                  <div class="info-meta-item">
+                    <span class="info-meta-label" data-i18n="info.meta.createdBy">Creado por</span>
+                    <strong class="info-meta-value">Entertainment-oi</strong>
+                  </div>
+                  <div class="info-meta-item">
+                    <span class="info-meta-label" data-i18n="info.meta.repo">Repositorio origen</span>
+                    <strong class="info-meta-value is-mono">Entertainment-oi/Made-3D</strong>
+                  </div>
+                  <div class="info-meta-item">
+                    <span class="info-meta-label" data-i18n="info.meta.version">Versión</span>
+                    <strong id="info-detail-version" class="info-meta-value is-mono">v0.1.0 Beta</strong>
+                  </div>
+                  <div class="info-meta-item">
+                    <span class="info-meta-label" data-i18n="info.meta.engine">Motor gráfico</span>
+                    <strong class="info-meta-value">Made3D Engine (WebGPU + WebGL2)</strong>
+                  </div>
+                  <div class="info-meta-item">
+                    <span class="info-meta-label" data-i18n="info.meta.tools">Herramientas</span>
+                    <strong class="info-meta-value" data-i18n="info.meta.toolsVal">Modelado, Esculpido, Pintura UV, Rigging y Animación</strong>
+                  </div>
+                  <div class="info-meta-item">
+                    <span class="info-meta-label" data-i18n="info.meta.platform">Plataforma</span>
+                    <strong class="info-meta-value">ES Modules · Vite · PWA multiplataforma</strong>
+                  </div>
+                </div>
+
+                <p class="settings-hint" data-i18n="info.hint">
+                  Made3D Studio Beta ha sido creado por Entertainment-oi para diseñar, editar, texturizar y animar escenas 3D directamente desde escritorio o teléfono móvil.
+                </p>
+              </div>
+            </article>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Modal: Nuevo / Renombrar control personalizado -->
+    <div id="editor-name-modal" class="hub-modal" role="dialog" aria-modal="true" aria-labelledby="editor-name-title" hidden>
+      <div class="hub-modal-card">
+        <h2 id="editor-name-title" class="editor-modal-title">Nuevo control personalizado</h2>
+        <p id="editor-name-desc" class="editor-modal-desc">Elige un nombre para identificar esta configuración.</p>
+        <input
+          type="text"
+          id="editor-name-input"
+          class="modal-input"
+          maxlength="48"
+          placeholder="Ej. Mi diseño minimalista"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          writingsuggestions="false"
+          data-vk-label="Nombre del control"
+        />
+        <div class="hub-modal-foot">
+          <button type="button" id="btn-editor-name-cancel" class="hub-btn">Cancelar</button>
+          <button type="button" id="btn-editor-name-save" class="hub-btn">Guardar</button>
+          <button type="button" id="btn-editor-name-save-open" class="hub-btn is-primary">Crear y editar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Exportar JSON -->
+    <div id="editor-export-modal" class="hub-modal" role="dialog" aria-modal="true" aria-labelledby="editor-export-title" hidden>
+      <div class="hub-modal-card editor-modal-wide">
+        <h2 id="editor-export-title" class="editor-modal-title">Exportar controles</h2>
+        <p id="editor-export-desc" class="editor-modal-desc">Comparte este JSON o descárgalo como archivo para usarlo en otro dispositivo.</p>
+        <textarea
+          id="editor-export-json"
+          class="modal-input editor-json-textarea"
+          readonly
+          rows="8"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          writingsuggestions="false"
+        ></textarea>
+        <div class="hub-modal-foot">
+          <button type="button" id="btn-editor-export-close" class="hub-btn">Cerrar</button>
+          <button type="button" id="btn-editor-export-copy" class="hub-btn">Copiar JSON</button>
+          <button type="button" id="btn-editor-export-download" class="hub-btn is-primary">Descargar .json</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Importar JSON -->
+    <div id="editor-import-modal" class="hub-modal" role="dialog" aria-modal="true" aria-labelledby="editor-import-title" hidden>
+      <div class="hub-modal-card editor-modal-wide">
+        <h2 id="editor-import-title" class="editor-modal-title">Importar controles (JSON)</h2>
+        <p class="editor-modal-desc">Pega el JSON de controles o carga un archivo .json para añadirlo a este modo.</p>
+        <input type="file" id="editor-import-file" accept=".json,application/json" hidden />
+        <div class="editor-import-file-row">
+          <button type="button" id="btn-editor-import-pick" class="hub-btn">Elegir archivo .json</button>
+          <span id="editor-import-file-name" class="editor-import-file-name">Ningún archivo elegido</span>
+        </div>
+        <input
+          type="text"
+          id="editor-import-name"
+          class="modal-input"
+          maxlength="48"
+          placeholder="Nombre opcional (usa el del JSON si queda vacío)"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          writingsuggestions="false"
+          data-vk-label="Nombre opcional"
+        />
+        <textarea
+          id="editor-import-json"
+          class="modal-input editor-json-textarea"
+          rows="6"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          writingsuggestions="false"
+          placeholder="Pega aquí el contenido JSON..."
+          data-vk-label="JSON de controles"
+        ></textarea>
+        <p id="editor-import-error" class="editor-modal-error" hidden></p>
+        <div class="hub-modal-foot">
+          <button type="button" id="btn-editor-import-cancel" class="hub-btn">Cancelar</button>
+          <button type="button" id="btn-editor-import-confirm" class="hub-btn is-primary">Importar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Confirmación (borrar / restablecer) -->
+    <div id="editor-confirm-modal" class="hub-modal" role="dialog" aria-modal="true" aria-labelledby="editor-confirm-title" hidden>
+      <div class="hub-modal-card">
+        <h2 id="editor-confirm-title" class="editor-modal-title">Confirmar acción</h2>
+        <p id="editor-confirm-msg" class="editor-modal-desc"></p>
+        <div class="hub-modal-foot">
+          <button type="button" id="btn-editor-confirm-cancel" class="hub-btn">Cancelar</button>
+          <button type="button" id="btn-editor-confirm-ok" class="hub-btn is-danger">Confirmar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Restablecer editor (selección granular) -->
+    <div id="editor-factory-reset-modal" class="hub-modal" role="dialog" aria-modal="true" aria-labelledby="editor-reset-modal-title" hidden>
+      <div class="hub-modal-card editor-modal-wide">
+        <div class="editor-reset-modal-head">
+          <div>
+            <h2 id="editor-reset-modal-title" class="editor-modal-title">Restablecer editor</h2>
+            <p class="editor-modal-desc">Selecciona exactamente qué elementos quieres reiniciar o eliminar.</p>
+          </div>
+          <div class="editor-reset-quick-actions">
+            <button type="button" id="btn-editor-reset-select-all" class="hub-btn is-sm">Todo</button>
+            <button type="button" id="btn-editor-reset-select-none" class="hub-btn is-sm">Ninguno</button>
+          </div>
+        </div>
+
+        <div class="editor-reset-options" role="group" aria-label="Opciones para restablecer">
+          <label class="editor-reset-option">
+            <input type="checkbox" data-reset-category="studioPrefs" checked />
+            <div class="editor-reset-option-copy">
+              <strong>Ajustes del estudio y cámara</strong>
+              <small>Gizmo (vuelve a Local), ajuste/snap, cámara del visor, calidad gráfica y resolución/formatos por defecto.</small>
+            </div>
+          </label>
+
+          <label class="editor-reset-option">
+            <input type="checkbox" data-reset-category="controls" checked />
+            <div class="editor-reset-option-copy">
+              <strong>Controles y distribución</strong>
+              <small>Borra perfiles personalizados (horizontal y vertical) y restaura los botones predeterminados.</small>
+            </div>
+          </label>
+
+          <label class="editor-reset-option">
+            <input type="checkbox" data-reset-category="theme" checked />
+            <div class="editor-reset-option-copy">
+              <strong>Tema y colores</strong>
+              <small>Vuelve al tema Glassmorphism y limpia el color personalizado.</small>
+            </div>
+          </label>
+
+          <label class="editor-reset-option">
+            <input type="checkbox" data-reset-category="tutorials" checked />
+            <div class="editor-reset-option-copy">
+              <strong>Tutoriales y guías</strong>
+              <small>Reinicia el progreso de los tutoriales para volver a ver las guías iniciales.</small>
+            </div>
+          </label>
+
+          <label class="editor-reset-option">
+            <input type="checkbox" data-reset-category="displayStorage" />
+            <div class="editor-reset-option-copy">
+              <strong>Pantalla y carpeta de almacenamiento</strong>
+              <small>Restablece modo de pantalla (Normal), orientación móvil (90°), esquinas de pantalla y desvincula la carpeta elegida.</small>
+            </div>
+          </label>
+
+          <label class="editor-reset-option is-danger">
+            <input type="checkbox" data-reset-category="projects" />
+            <div class="editor-reset-option-copy">
+              <div class="editor-reset-option-title-row">
+                <strong>Proyectos guardados</strong>
+                <span class="editor-reset-danger-badge">Los borra</span>
+              </div>
+              <small id="editor-reset-projects-meta">Elimina permanentemente todos los proyectos y escenas guardadas.</small>
+            </div>
+          </label>
+        </div>
+
+        <p id="editor-reset-projects-warning" class="editor-modal-error" hidden>
+          Atención: al marcar "Proyectos guardados" se eliminarán de forma permanente todos tus proyectos del navegador y de la carpeta vinculada (si aplica).
+        </p>
+
+        <div class="hub-modal-foot">
+          <button type="button" id="btn-editor-reset-cancel" class="hub-btn">Cancelar</button>
+          <button type="button" id="btn-editor-reset-confirm" class="hub-btn is-danger">Restablecer selección</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="settings-toast" class="hub-toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="./pages/settings.js"></script>
+  </body>
+</html>

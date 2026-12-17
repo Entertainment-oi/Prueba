@@ -1,0 +1,59 @@
+{
+  "name": "made3d-studio",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./made3d.module.js",
+  "module": "./made3d.module.js",
+  "sideEffects": false,
+  "exports": {
+    ".": "./made3d.module.js",
+    "./core": "./src/modules/core.js",
+    "./full": "./made3d.full.js",
+    "./loaders": "./src/modules/loaders.js",
+    "./exporters": "./src/modules/exporters.js",
+    "./modeling": "./src/modules/modeling.js",
+    "./sculpt": "./src/modules/sculpt.js",
+    "./paint": "./src/modules/paint.js",
+    "./gizmo": "./src/modules/gizmo.js",
+    "./animation": "./src/modules/animation.js",
+    "./rigging": "./src/modules/rigging.js",
+    "./helpers": "./src/modules/helpers.js",
+    "./stylized": "./src/modules/stylized.js",
+    "./environment": "./src/modules/environment.js",
+    "./text": "./src/modules/text.js",
+    "./video": "./src/modules/video.js"
+  },
+  "scripts": {
+    "dev": "vite --port=3000 --host=0.0.0.0 --bypass-lock",
+    "build": "vite build",
+    "preview": "vite preview",
+    "clean": "rm -rf dist server.js",
+    "lint": "find src editor pages -name '*.js' -print0 | xargs -0 -n1 node --check && node --check made3d.module.js made3d.full.js",
+    "test": "node --max-old-space-size=1536 --test --test-timeout=30000 tests/*.test.js"
+  },
+  "dependencies": {
+    "@google/genai": "^2.4.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-react": "^6.1.1",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "lucide-react": "^0.546.0",
+    "motion": "^15.0.3",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "vite": "^8.3.0",
+    "vite-plugin-pwa": "^2.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.21",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2",
+    "@types/express": "^4.17.21"
+  }
+}

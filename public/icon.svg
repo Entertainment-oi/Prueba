@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Made3D Studio Beta">
+  <defs>
+    <linearGradient id="madeIconGrad" x1="140" y1="120" x2="370" y2="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde68a" />
+      <stop offset="55%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="#0d0e12" />
+  <rect x="2" y="2" width="508" height="508" rx="114" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="4" />
+  <path d="M242,126 Q256,118 270,126 L360,178 Q374,186 374,202 V310 Q374,326 360,334 L270,386 Q256,394 242,386 L152,334 Q138,326 138,310 V202 Q138,186 152,178 Z" fill="url(#madeIconGrad)" />
+  <path d="M138,194 L256,262 L374,194 M256,262 V394" fill="none" stroke="#0d0e12" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

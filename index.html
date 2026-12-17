@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual"
+    />
+    <title>Made3D Studio Beta — Proyectos</title>
+    <meta
+      name="description"
+      content="Entorno interactivo con la librería 3D WebGL2 y WebGPU Made3D Beta (v0.1.0). Gestor de proyectos y estudio 3D."
+    />
+    <link rel="icon" type="image/svg+xml" href="./public/icon.svg" />
+    <link rel="manifest" href="./manifest.json" />
+    <meta name="theme-color" content="#08090f" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Made3D Beta" />
+    <link rel="apple-touch-icon" href="./public/apple-touch-icon.png" />
+    <meta property="og:title" content="Made3D Studio Beta" />
+    <meta
+      property="og:description"
+      content="Gestor de proyectos de Made3D Studio Beta: abre, renombra, duplica, importa modelos 3D y exporta escenas."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:wght@400;500;600;700&family=Mountains+of+Christmas:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+      crossorigin="anonymous"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:wght@400;500;600;700&family=Mountains+of+Christmas:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <script>
+      (function () {
+        var doc = document.documentElement;
+        doc.classList.add('is-booting');
+        try {
+          var nav = navigator;
+          var ua = String(nav.userAgent || '');
+          var isPhoneUA = /iphone|ipod|windows phone|iemobile|blackberry|bb10|opera mini|mobile.*firefox/i.test(ua) || (/android/i.test(ua) && /mobile/i.test(ua));
+          var isTabletUA = /ipad|tablet|playbook|silk/i.test(ua) || (/android/i.test(ua) && !/mobile/i.test(ua));
+          var isDesktop = nav.userAgentData && nav.userAgentData.mobile === false && /windows nt|macintosh|cros|x11|linux x86_64/i.test(ua);
+          var coarse = typeof window.matchMedia === 'function' ? Boolean(window.matchMedia('(pointer: coarse)').matches) : false;
+          var shortSide = Math.min(Number(window.screen && window.screen.width) || window.innerWidth || 9999, Number(window.screen && window.screen.height) || window.innerHeight || 9999);
+          var isPhone = Boolean((nav.userAgentData && nav.userAgentData.mobile) || isPhoneUA || (!isTabletUA && !isDesktop && coarse && Number(nav.maxTouchPoints || 0) > 0 && shortSide <= 600));
+          if (isPhone) {
+            doc.classList.add('is-mobile-phone');
+            var iw = Number(window.innerWidth || 0);
+            var ih = Number(window.innerHeight || 0);
+            var cw = Number(doc.clientWidth || 0);
+            var ch = Number(doc.clientHeight || 0);
+            var vv = window.visualViewport;
+            var vvScale = vv && Number(vv.scale || 1);
+            var scaleMul = isFinite(vvScale) && vvScale > 1.05 && vvScale < 8 ? vvScale : 1;
+            var vvW = vv && Number(vv.width || 0) > 0 ? Number(vv.width) * scaleMul : 0;
+            var vvH = vv && Number(vv.height || 0) > 0 ? Number(vv.height) * scaleMul : 0;
+            var wC = [];
+            if (vvW >= 100) wC.push(vvW);
+            if (iw >= 100) wC.push(iw);
+            if (cw >= 100) wC.push(cw);
+            var hC = [];
+            if (vvH >= 100) hC.push(vvH);
+            if (ih >= 100) hC.push(ih);
+            if (ch >= 100) hC.push(ch);
+            var vpW = wC.length ? Math.min.apply(null, wC) : Math.max(0, iw, vvW, cw);
+            var vpH = hC.length ? Math.min.apply(null, hC) : Math.max(0, ih, vvH, ch);
+            var dpr = Number(window.devicePixelRatio || 1);
+            var sw = Number(window.screen && window.screen.width || 0);
+            var sh = Number(window.screen && window.screen.height || 0);
+            var saw = Number(window.screen && window.screen.availWidth || 0);
+            var sah = Number(window.screen && window.screen.availHeight || 0);
+            if (isFinite(dpr) && dpr > 1 && sw > 0 && sh > 0 && iw > 0 && ih > 0 && Math.min(sw, sh) > Math.min(iw, ih) * 1.4) {
+              sw /= dpr; sh /= dpr; saw /= dpr; sah /= dpr;
+            }
+            var vpPortrait = vpW > 0 && vpH > 0 ? vpW <= vpH : iw <= ih;
+            var scrW = sw > 0 && sh > 0 ? (vpPortrait ? Math.min(sw, sh) : Math.max(sw, sh)) : 0;
+            var scrH = sw > 0 && sh > 0 ? (vpPortrait ? Math.max(sw, sh) : Math.min(sw, sh)) : 0;
+            var avH = saw > 0 && sah > 0 ? (vpPortrait ? Math.max(saw, sah) : Math.min(saw, sah)) : 0;
+            var isPreloadBoot = String(window.location && window.location.search || '').indexOf('made3d_preload=1') !== -1;
+            var isShellChildBoot = false;
+            try { isShellChildBoot = Boolean(window.parent && window.parent !== window && window.parent.__MADE3D_SHELL_HOST__); } catch (_) { isShellChildBoot = false; }
+            var parentFsBoot = false;
+            if (isShellChildBoot) {
+              try { parentFsBoot = Boolean((window.parent.document && window.parent.document.fullscreenElement) || (window.parent.matchMedia && window.parent.matchMedia('(display-mode: fullscreen)').matches)); } catch (_) { parentFsBoot = false; }
+            }
+            var isDisplayFsBoot = Boolean(typeof window.matchMedia === 'function' && window.matchMedia('(display-mode: fullscreen)').matches);
+            if (scrW >= 200 && scrH >= 200) {
+              if (vpW > scrW) vpW = scrW;
+              if (vpH > scrH) vpH = (!(isDisplayFsBoot || parentFsBoot) && avH >= 200 && avH < scrH) ? avH : scrH;
+            }
+            vpW = Math.round(vpW);
+            vpH = Math.round(vpH);
+            vpPortrait = vpW > 0 && vpH > 0 ? vpW <= vpH : iw <= ih;
+            var nativeDisplayFsBoot = isDisplayFsBoot && (scrH < 200 || vpH >= scrH - 64 || (avH >= 200 && avH < scrH - 24 && vpH > avH + 16));
+            var earlySeenFs = parentFsBoot || nativeDisplayFsBoot;
+            var isAndroidMobile = /android/i.test(ua) && !/iphone|ipad|ipod/i.test(ua) && (isPhone || /mobile/i.test(ua) || shortSide < 900);
+            var isStandaloneBoot = Boolean((typeof window.matchMedia === 'function' && (window.matchMedia('(display-mode: standalone)').matches || isDisplayFsBoot)) || nav.standalone === true);
+            try { if (typeof sessionStorage !== 'undefined') sessionStorage.removeItem('made3d_was_fullscreen'); } catch (_) {}
+            var fsVpMap = null;
+            try {
+              var fsVpRaw = typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('made3d_fs_vp_v1') : null;
+              if (!fsVpRaw && typeof localStorage !== 'undefined') fsVpRaw = localStorage.getItem('made3d_pwa_fs_vp_v1');
+              fsVpMap = fsVpRaw ? JSON.parse(fsVpRaw) : null;
+            } catch (_) { fsVpMap = null; }
+            var isCssRot = false;
+            var initBucket = vpPortrait ? 'portrait' : 'landscape';
+            var lockedFsInit = !isCssRot && (nativeDisplayFsBoot || parentFsBoot) && fsVpMap && fsVpMap[initBucket];
+            if (lockedFsInit && lockedFsInit.width >= 100 && lockedFsInit.height >= 100) {
+              var initDw = lockedFsInit.width - vpW, initDh = lockedFsInit.height - vpH;
+              var initSmallDip = initBucket === 'portrait' ? (initDw >= 0 && initDh >= 0 && initDh <= 180 && initDw <= 96) : (initDw >= 0 && initDh >= 0 && initDw <= 180 && initDh <= 96);
+              if ((initDw > 0 || initDh > 0) && initSmallDip && (nativeDisplayFsBoot || parentFsBoot)) {
+                vpW = Math.round(lockedFsInit.width);
+                vpH = Math.round(lockedFsInit.height);
+              }
+            }
+            if (vpW >= 100 && vpH >= 100) {
+              doc.style.setProperty('--app-vw', (isCssRot ? vpH : vpW) + 'px');
+              doc.style.setProperty('--app-vh', (isCssRot ? vpW : vpH) + 'px');
+            }
+            if (!isPreloadBoot && !isShellChildBoot && isAndroidMobile && typeof document.addEventListener === 'function') {
+              var earlyFsEnterTs = 0;
+              var lastEarlyPort = vpPortrait;
+              var syncEarlyViewport = function () {
+                try {
+                  var eIw = Number(window.innerWidth || 0), eIh = Number(window.innerHeight || 0);
+                  var eVv = window.visualViewport;
+                  var eVvW = eVv && Number(eVv.width || 0) > 0 ? Number(eVv.width) : 0;
+                  var eVvH = eVv && Number(eVv.height || 0) > 0 ? Number(eVv.height) : 0;
+                  var eW = eVvW >= 100 && eIw >= 100 ? Math.min(eVvW, eIw) : Math.max(eVvW, eIw);
+                  var eH = eVvH >= 100 && eIh >= 100 ? Math.min(eVvH, eIh) : Math.max(eVvH, eIh);
+                  if (eW >= 100 && eH >= 100) {
+                    var ePort = eW <= eH;
+                    var eRot = false;
+                    var eBucket = ePort ? 'portrait' : 'landscape';
+                    var eScrH = sw > 0 && sh > 0 ? (ePort ? Math.max(sw, sh) : Math.min(sw, sh)) : 0;
+                    var eAvH = saw > 0 && sah > 0 ? (ePort ? Math.max(saw, sah) : Math.min(saw, sah)) : 0;
+                    var eSysBars = eAvH >= 200 && eScrH >= 200 && eAvH < eScrH - 24 && eH <= eAvH + 16;
+                    var eNativeFsNow = isDisplayFsBoot && !eSysBars && (eScrH < 200 || eH >= eScrH - 64 || (eAvH >= 200 && eAvH < eScrH - 24 && eH > eAvH + 16));
+                    var curMap = {};
+                    try {
+                      var sRaw = typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('made3d_fs_vp_v1') : null;
+                      var lRaw = typeof localStorage !== 'undefined' ? localStorage.getItem('made3d_pwa_fs_vp_v1') : null;
+                      curMap = JSON.parse(sRaw || lRaw || '{}') || {};
+                    } catch (_) {}
+                    var lck = curMap && curMap[eBucket];
+                    if (document.fullscreenElement || eNativeFsNow) {
+                      earlySeenFs = true;
+                      if (!earlyFsEnterTs) earlyFsEnterTs = Date.now();
+                      if (!eRot) {
+                        var inAnim = Date.now() - earlyFsEnterTs < 350;
+                        var usedLocked = false;
+                        if (inAnim && lck && lck.width >= 100 && lck.height >= 100) {
+                          var aDw = lck.width - eW, aDh = lck.height - eH;
+                          var aDip = eBucket === 'portrait' ? (aDw >= 0 && aDh >= 0 && aDh <= 180 && aDw <= 96) : (aDw >= 0 && aDh >= 0 && aDw <= 180 && aDh <= 96);
+                          if ((aDw > 0 || aDh > 0) && aDip) {
+                            eW = lck.width;
+                            eH = lck.height;
+                            usedLocked = true;
+                          }
+                        }
+                        if (!usedLocked) {
+                          curMap[eBucket] = { width: Math.round(eW), height: Math.round(eH) };
+                          var serializedFs = JSON.stringify(curMap);
+                          try { if (typeof sessionStorage !== 'undefined') sessionStorage.setItem('made3d_fs_vp_v1', serializedFs); } catch (_) {}
+                          try { if (typeof localStorage !== 'undefined') localStorage.setItem('made3d_pwa_fs_vp_v1', serializedFs); } catch (_) {}
+                        }
+                      }
+                    } else if (!eRot && earlySeenFs && !eSysBars && ePort === lastEarlyPort) {
+                      if (lck && lck.width >= 100 && lck.height >= 100) {
+                        var dW = lck.width - eW, dH = lck.height - eH;
+                        var sDip = dW >= 0 && dH >= 0 && dH <= 72 && dW <= 72;
+                        if ((dW > 0 || dH > 0) && sDip) {
+                          eW = lck.width;
+                          eH = lck.height;
+                        }
+                      }
+                    }
+                    lastEarlyPort = ePort;
+                    doc.style.setProperty('--app-vw', Math.round(eRot ? eH : eW) + 'px');
+                    doc.style.setProperty('--app-vh', Math.round(eRot ? eW : eH) + 'px');
+                  }
+                } catch (_) {}
+              };
+              document.addEventListener('fullscreenchange', function () {
+                if (document.fullscreenElement) {
+                  earlySeenFs = true;
+                  earlyFsEnterTs = Date.now();
+                }
+                syncEarlyViewport();
+              });
+            }
+            var savedCorners = localStorage.getItem('made3d_screen_corners_v1');
+            if (savedCorners === 'rounded') {
+              doc.classList.add('is-rounded-corners');
+              doc.classList.remove('is-square-corners');
+            } else if (savedCorners === 'square') {
+              doc.classList.add('is-square-corners');
+              doc.classList.remove('is-rounded-corners');
+            }
+            var isFsDisplayBoot = Boolean(isDisplayFsBoot || isStandaloneBoot || parentFsBoot || document.fullscreenElement);
+            if (isFsDisplayBoot) {
+              doc.classList.add('is-display-fullscreen');
+            }
+            var savedSafeRaw = (isFsDisplayBoot || localStorage.getItem('made3d_display_mode_v1') === 'fullscreen')
+              ? localStorage.getItem('made3d_safe_area_insets_v1')
+              : null;
+            if (savedSafeRaw) {
+              var parsedSafe = JSON.parse(savedSafeRaw);
+              var safeBucket = vpPortrait ? 'portrait' : 'landscape';
+              var bInsets = parsedSafe && parsedSafe[safeBucket];
+              if (bInsets) {
+                var safeEdges = ['top', 'right', 'bottom', 'left'];
+                for (var ei = 0; ei < safeEdges.length; ei++) {
+                  var edge = safeEdges[ei];
+                  if (safeBucket === 'landscape' && edge === 'top') continue;
+                  var evalPx = Number(bInsets[edge]);
+                  if (isFinite(evalPx) && evalPx > 0 && evalPx <= 120) {
+                    doc.style.setProperty('--safe-env-' + edge, 'max(env(safe-area-inset-' + edge + ', 0px), ' + Math.round(evalPx) + 'px)');
+                  }
+                }
+              }
+            }
+          }
+          var defaultFontUi = "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+          var defaultFontMono = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+          var presets = {
+            glassmorphism: { a: '#5b78bd', st: '#745ca3', ink: '#c7d2f2', bg: '#090c14', be: '#0f1423', pn: 'rgba(18, 24, 44, 0.72)', ps: '#12182b', ph: '#1a223b', pe: '#202948' },
+            amber: { a: '#f59e0b', st: '#d97706', ink: '#fde68a', bg: '#0d0e12', be: '#14161d', pn: 'rgba(20, 22, 28, 0.94)', ps: '#16181f', ph: '#1c1f29', pe: '#1e212b' },
+            ocean: { a: '#38bdf8', st: '#0284c7', ink: '#bae6fd', bg: '#0a0f16', be: '#101723', pn: 'rgba(17, 24, 36, 0.94)', ps: '#131b29', ph: '#192335', pe: '#1c273b' },
+            emerald: { a: '#34d399', st: '#059669', ink: '#a7f3d0', bg: '#0a100e', be: '#101916', pn: 'rgba(17, 27, 23, 0.94)', ps: '#131f1b', ph: '#192823', pe: '#1c2d27' },
+            violet: { a: '#a78bfa', st: '#7c3aed', ink: '#ddd6fe', bg: '#0e0c14', be: '#151220', pn: 'rgba(22, 18, 34, 0.94)', ps: '#181425', ph: '#201a31', pe: '#241e38' },
+            crimson: { a: '#fb7185', st: '#e11d48', ink: '#fecdd3', bg: '#120c10', be: '#1a1217', pn: 'rgba(28, 19, 24, 0.94)', ps: '#1f151b', ph: '#281b23', pe: '#2c1e27' },
+            graphite: { a: '#94a3b8', st: '#64748b', ink: '#e2e8f0', bg: '#0c0d10', be: '#13151a', pn: 'rgba(20, 22, 27, 0.94)', ps: '#17191f', ph: '#1e2129', pe: '#222630' },
+            christmas: {
+              a: '#ef4444', st: '#b91c1c', ink: '#fde08e', bg: '#07120d', be: '#0d1e17', pn: 'rgba(13, 29, 22, 0.94)', ps: '#0f221a', ph: '#152e23', pe: '#193629',
+              fn: "'Lora', Georgia, 'Times New Roman', serif",
+              fd: "'Mountains of Christmas', 'Lora', Georgia, serif"
+            },
+            gta6: {
+              a: '#ff4da6', st: '#c026d3', ink: '#ffd6a5', bg: '#0c0814', be: '#140d22', pn: 'rgba(20, 13, 34, 0.94)', ps: '#170f26', ph: '#221638', pe: '#281a42',
+              fn: "'Chakra Petch', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
+              fd: "'Anton', 'Chakra Petch', Impact, sans-serif"
+            }
+          };
+          var vars = null;
+          var savedThemeRaw = localStorage.getItem('made3d_theme_config_v1');
+          if (savedThemeRaw) {
+            var parsedTheme = JSON.parse(savedThemeRaw);
+            var hexByte = function (v) { var s = Math.max(0, Math.min(255, Math.round(v))).toString(16); return s.length < 2 ? '0' + s : s; };
+            var toHex = function (rgb) { return '#' + hexByte(rgb[0]) + hexByte(rgb[1]) + hexByte(rgb[2]); };
+            var parseHex = function (raw) {
+              var s = String(raw || '').trim();
+              if (!s) return null;
+              if (s.charAt(0) !== '#') s = '#' + s;
+              if (/^#[0-9a-f]{6}$/i.test(s)) {
+                var n = parseInt(s.slice(1), 16);
+                return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+              }
+              if (/^#[0-9a-f]{3}$/i.test(s)) {
+                return [parseInt(s[1] + s[1], 16), parseInt(s[2] + s[2], 16), parseInt(s[3] + s[3], 16)];
+              }
+              return null;
+            };
+            var getLum = function (rgb) {
+              var lin = function (c) { var s = c / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); };
+              return 0.2126 * lin(rgb[0]) + 0.7152 * lin(rgb[1]) + 0.0722 * lin(rgb[2]);
+            };
+            var pid = parsedTheme && typeof parsedTheme.presetId === 'string' ? parsedTheme.presetId.trim() : '';
+            var p = presets[pid];
+            if (p) {
+              var prgb = parseHex(p.a);
+              vars = {
+                '--accent': p.a,
+                '--accent-strong': p.st,
+                '--accent-soft': 'rgba(' + prgb[0] + ', ' + prgb[1] + ', ' + prgb[2] + ', 0.16)',
+                '--accent-border': 'rgba(' + prgb[0] + ', ' + prgb[1] + ', ' + prgb[2] + ', 0.48)',
+                '--accent-ink': p.ink,
+                '--accent-contrast': getLum(prgb) > 0.36 ? '#111215' : '#f8fafc',
+                '--bg': p.bg,
+                '--bg-elev': p.be,
+                '--panel': p.pn,
+                '--panel-solid': p.ps,
+                '--panel-hover': p.ph,
+                '--panel-elev': p.pe,
+                '--font': p.fn || defaultFontUi,
+                '--font-display': p.fd || p.fn || defaultFontUi,
+                '--mono': p.mn || defaultFontMono
+              };
+              doc.dataset.themePreset = pid;
+            } else if (pid === 'custom') {
+              var crgb = parseHex(parsedTheme.customHex) || [245, 158, 11];
+              var rn = crgb[0] / 255, gn = crgb[1] / 255, bn = crgb[2] / 255;
+              var mx = Math.max(rn, gn, bn), mn = Math.min(rn, gn, bn), d = mx - mn;
+              var h = 0;
+              if (d > 1e-6) {
+                if (mx === rn) h = ((gn - bn) / d + (gn < bn ? 6 : 0)) * 60;
+                else if (mx === gn) h = ((bn - rn) / d + 2) * 60;
+                else h = ((rn - gn) / d + 4) * 60;
+              }
+              var s = mx <= 1e-6 ? 0 : d / mx, v = mx;
+              var hsv2rgb = function (hh, ss, vv) {
+                var c = vv * ss, x = c * (1 - Math.abs(((hh / 60) % 2) - 1)), m = vv - c, rp = 0, gp = 0, bp = 0;
+                if (hh < 60) { rp = c; gp = x; }
+                else if (hh < 120) { rp = x; gp = c; }
+                else if (hh < 180) { gp = c; bp = x; }
+                else if (hh < 240) { gp = x; bp = c; }
+                else if (hh < 300) { rp = x; bp = c; }
+                else { rp = c; bp = x; }
+                return [Math.round((rp + m) * 255), Math.round((gp + m) * 255), Math.round((bp + m) * 255)];
+              };
+              var mixHex = function (baseRgb, t) {
+                return toHex([baseRgb[0] + (crgb[0] - baseRgb[0]) * t, baseRgb[1] + (crgb[1] - baseRgb[1]) * t, baseRgb[2] + (crgb[2] - baseRgb[2]) * t]);
+              };
+              var psHex = mixHex([22, 24, 31], 0.06);
+              var psRgb = parseHex(psHex);
+              vars = {
+                '--accent': toHex(crgb),
+                '--accent-strong': toHex(hsv2rgb(h, Math.min(1, s * 1.05), Math.max(0.18, v * 0.8))),
+                '--accent-soft': 'rgba(' + crgb[0] + ', ' + crgb[1] + ', ' + crgb[2] + ', 0.16)',
+                '--accent-border': 'rgba(' + crgb[0] + ', ' + crgb[1] + ', ' + crgb[2] + ', 0.48)',
+                '--accent-ink': toHex(hsv2rgb(h, Math.max(0.18, s * 0.45), Math.max(0.92, v))),
+                '--accent-contrast': getLum(crgb) > 0.36 ? '#111215' : '#f8fafc',
+                '--bg': mixHex([13, 14, 18], 0.04),
+                '--bg-elev': mixHex([20, 22, 29], 0.055),
+                '--panel': 'rgba(' + psRgb[0] + ', ' + psRgb[1] + ', ' + psRgb[2] + ', 0.94)',
+                '--panel-solid': psHex,
+                '--panel-hover': mixHex([28, 31, 41], 0.08),
+                '--panel-elev': mixHex([30, 33, 43], 0.085),
+                '--font': defaultFontUi,
+                '--font-display': defaultFontUi,
+                '--mono': defaultFontMono
+              };
+              doc.dataset.themePreset = 'custom';
+            }
+            if (vars) {
+              for (var k in vars) doc.style.setProperty(k, vars[k]);
+            }
+          }
+          if (typeof document.querySelectorAll === 'function') {
+            var iconRaw = localStorage.getItem('made3d_app_icon_v1');
+            var iconCfg = iconRaw ? JSON.parse(iconRaw) : null;
+            var iconPreset = iconCfg && iconCfg.mode === 'preset' && presets[iconCfg.presetId] ? presets[iconCfg.presetId] : null;
+            var iconPal = iconPreset || (vars ? { bg: vars['--bg'], ink: vars['--accent-ink'], a: vars['--accent'], st: vars['--accent-strong'] } : presets.glassmorphism);
+            var iconSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Made3D Studio Beta"><defs><linearGradient id="madeIconGrad" x1="140" y1="120" x2="370" y2="390" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="' + iconPal.ink + '"/><stop offset="55%" stop-color="' + iconPal.a + '"/><stop offset="100%" stop-color="' + iconPal.st + '"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="' + iconPal.bg + '"/><rect x="2" y="2" width="508" height="508" rx="114" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="4"/><path d="M242,126 Q256,118 270,126 L360,178 Q374,186 374,202 V310 Q374,326 360,334 L270,386 Q256,394 242,386 L152,334 Q138,326 138,310 V202 Q138,186 152,178 Z" fill="url(#madeIconGrad)"/><path d="M138,194 L256,262 L374,194 M256,262 V394" fill="none" stroke="' + iconPal.bg + '" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+            var iconUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+            window.__made3dBootIconUri = iconUri;
+            var iconLinks = document.querySelectorAll('link[rel="icon"]');
+            for (var li = 0; li < iconLinks.length; li++) iconLinks[li].setAttribute('href', iconUri);
+            if (typeof document.querySelector === 'function' && vars && vars['--bg']) {
+              var themeMeta = document.querySelector('meta[name="theme-color"]');
+              if (themeMeta) themeMeta.setAttribute('content', vars['--bg']);
+            }
+          }
+        } catch (_) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="./pages/projects.css" />
+  </head>
+  <body>
+    <div id="app-boot-loader" class="app-boot-loader" role="status" aria-live="polite" aria-label="Cargando gestor de proyectos">
+      <div class="boot-loader-card">
+        <div class="boot-loader-brand">
+          <img src="./public/icon.svg" alt="Made3D Studio Beta" class="boot-loader-logo" />
+          <div class="boot-loader-spinner" aria-hidden="true"></div>
+        </div>
+        <div class="boot-loader-title">Made3D Studio <span class="brand-beta-badge">Beta</span></div>
+        <div id="app-boot-loader-text" class="boot-loader-text">Cargando proyectos...</div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        try {
+          var msg = sessionStorage.getItem('made3d_transition_msg');
+          if (msg) {
+            var el = document.getElementById('app-boot-loader-text');
+            if (el) el.textContent = msg;
+          }
+          if (window.__made3dBootIconUri) {
+            var bootLogo = document.querySelector('#app-boot-loader .boot-loader-logo');
+            if (bootLogo) bootLogo.setAttribute('src', window.__made3dBootIconUri);
+          }
+        } catch (_) {}
+
+        var isPreload = String(window.location && window.location.search || '').indexOf('made3d_preload=1') !== -1;
+        if (isPreload) return;
+
+        var recoveryShown = false;
+        function dismissBootLoader() {
+          try {
+            window.__made3dBootCompleted = true;
+            if (window.__made3dBootWatchdogTimer) {
+              clearTimeout(window.__made3dBootWatchdogTimer);
+              window.__made3dBootWatchdogTimer = 0;
+            }
+          } catch (_) {}
+          try { document.documentElement.classList.remove('is-booting'); } catch (_) {}
+          var loader = document.getElementById('app-boot-loader');
+          if (loader) {
+            loader.hidden = true;
+            loader.classList.remove('is-leaving');
+          }
+          var stats = document.getElementById('hub-stats');
+          if (stats && /cargando proyectos/i.test(String(stats.textContent || ''))) {
+            stats.textContent = '0 proyectos · 0 B';
+          }
+        }
+
+        function showBootRecovery(reasonText) {
+          if (window.__made3dBootCompleted) return;
+          if (!document.documentElement.classList.contains('is-booting')) return;
+          var loader = document.getElementById('app-boot-loader');
+          var card = loader && loader.querySelector('.boot-loader-card');
+          var textEl = document.getElementById('app-boot-loader-text');
+          if (textEl) {
+            textEl.textContent = reasonText || 'La carga está tardando más de lo normal.';
+          }
+          if (!card || recoveryShown) return;
+          recoveryShown = true;
+          var actions = document.createElement('div');
+          actions.style.cssText = 'display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap;';
+          var retryBtn = document.createElement('button');
+          retryBtn.type = 'button';
+          retryBtn.textContent = 'Reintentar';
+          retryBtn.style.cssText = 'height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--accent,#f59e0b);background:var(--accent,#f59e0b);color:var(--accent-contrast,#111215);font-size:12px;font-weight:600;cursor:pointer;';
+          retryBtn.addEventListener('click', function () {
+            try {
+              if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+                navigator.serviceWorker.getRegistrations().then(function (regs) {
+                  return Promise.all((regs || []).map(function (r) { return r.update ? r.update().catch(function () {}) : null; }));
+                }).finally(function () { window.location.reload(); });
+                return;
+              }
+            } catch (_) {}
+            window.location.reload();
+          });
+          var continueBtn = document.createElement('button');
+          continueBtn.type = 'button';
+          continueBtn.textContent = 'Continuar';
+          continueBtn.style.cssText = 'height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--border-strong,rgba(255,255,255,0.2));background:transparent;color:var(--text,#eef0f4);font-size:12px;font-weight:600;cursor:pointer;';
+          continueBtn.addEventListener('click', dismissBootLoader);
+          actions.appendChild(retryBtn);
+          actions.appendChild(continueBtn);
+          card.appendChild(actions);
+        }
+
+        function tryAutoRecoverFromModuleFailure() {
+          try {
+            if (navigator.onLine === false) return false;
+            var last = Number(sessionStorage.getItem('made3d_boot_recover_ts') || 0);
+            if (Date.now() - last < 15000) return false;
+            sessionStorage.setItem('made3d_boot_recover_ts', String(Date.now()));
+            if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+              navigator.serviceWorker.getRegistrations().then(function (regs) {
+                return Promise.all((regs || []).map(function (r) { return r.update ? r.update().catch(function () {}) : null; }));
+              }).finally(function () { window.location.reload(); });
+            } else {
+              window.location.reload();
+            }
+            return true;
+          } catch (_) {
+            return false;
+          }
+        }
+
+        function onBootFailure(ev) {
+          if (window.__made3dBootCompleted) return;
+          if (!document.documentElement.classList.contains('is-booting')) return;
+          var target = ev && ev.target;
+          var isScriptErr = target && target.tagName === 'SCRIPT';
+          var isPreloadErr = ev && ev.type === 'vite:preloadError';
+          if ((isScriptErr || isPreloadErr) && tryAutoRecoverFromModuleFailure()) {
+            if (isPreloadErr && typeof ev.preventDefault === 'function') ev.preventDefault();
+            return;
+          }
+          showBootRecovery('No se pudieron cargar los proyectos correctamente.');
+        }
+
+        if (typeof window.addEventListener === 'function') {
+          window.addEventListener('error', onBootFailure, true);
+          window.addEventListener('unhandledrejection', onBootFailure);
+          window.addEventListener('vite:preloadError', onBootFailure);
+        }
+
+        if (typeof setTimeout === 'function') {
+          window.__made3dBootWatchdogTimer = setTimeout(function () {
+            if (!window.__made3dBootCompleted && document.documentElement.classList.contains('is-booting')) {
+              showBootRecovery('La carga está tardando más de lo normal.');
+            }
+          }, 9000);
+        }
+      })();
+    </script>
+    <div class="hub-shell">
+      <header class="hub-header">
+        <div class="hub-brand">
+          <img class="hub-logo" src="./public/icon.svg" alt="Made3D Studio Beta" />
+          <div class="hub-brand-text">
+            <span class="hub-title">Made3D Studio <span class="brand-beta-badge">Beta</span></span>
+            <span id="hub-subtitle" class="hub-subtitle">Gestor de proyectos</span>
+          </div>
+        </div>
+        <div class="hub-header-actions">
+          <button
+            type="button"
+            id="btn-pwa-install"
+            class="hub-btn"
+            title="Instalar Made3D Studio Beta como aplicación"
+            hidden
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span data-pwa-install-label>Instalar app</span>
+          </button>
+          <button type="button" id="btn-import-files" class="hub-btn" title="Importar modelo 3D o archivo .made3d">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            <span>Importar</span>
+          </button>
+          <button type="button" id="btn-new-project" class="hub-btn is-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            <span>Nuevo proyecto</span>
+          </button>
+          <button
+            type="button"
+            id="btn-hub-tutorial"
+            class="hub-btn hub-gear-btn"
+            title="Tutoriales y guías paso a paso"
+            aria-label="Tutoriales"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+          </button>
+          <a
+            href="./settings.html"
+            id="btn-hub-settings"
+            class="hub-btn hub-gear-btn"
+            aria-label="Abrir configuración"
+            title="Configuración"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+          </a>
+          <input
+            type="file"
+            id="project-import-input"
+            class="sr-only"
+            multiple
+            accept=".glb,.gltf,.fbx,.prisma,.prisma3d,.proj,.pclip,.pobject,.meta,.drc,.obj,.zip,.made3d,.json,.bin,.mtl,.ktx2,.png,.jpg,.jpeg,.webp"
+          />
+        </div>
+      </header>
+      <div class="hub-scroll">
+        <main class="hub-main">
+        <div class="hub-toolbar">
+          <div class="hub-search-group">
+            <div class="hub-search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.35-4.35" />
+              </svg>
+              <input
+                type="search"
+                id="project-search"
+                class="hub-search-input"
+                placeholder="Buscar proyectos..."
+                aria-label="Buscar proyectos"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+                writingsuggestions="false"
+              />
+            </div>
+            <select id="project-sort" class="hub-select" aria-label="Ordenar proyectos">
+              <option value="recent">Más recientes</option>
+              <option value="name">Nombre (A–Z)</option>
+              <option value="size">Mayor tamaño</option>
+            </select>
+          </div>
+          <div id="hub-stats" class="hub-stats">Cargando proyectos...</div>
+        </div>
+        <section id="projects-grid" class="projects-grid" aria-label="Lista de proyectos"></section>
+        <section id="hub-empty" class="hub-empty" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+            <line x1="12" y1="22.08" x2="12" y2="12" />
+          </svg>
+          <h2 id="hub-empty-title">No hay proyectos guardados</h2>
+          <p id="hub-empty-desc">
+            Crea un proyecto nuevo o importa un modelo (.glb, .gltf, .fbx, .prisma, .drc, .obj, .zip) o proyecto (.made3d) para empezar.
+          </p>
+          <div class="hub-empty-actions">
+            <button type="button" id="btn-empty-new" class="hub-btn is-primary">Nuevo proyecto</button>
+            <button type="button" id="btn-empty-import" class="hub-btn">Importar archivo</button>
+          </div>
+        </section>
+      </main>
+      </div>
+    </div>
+    <!-- Overlay arrastrar y soltar -->
+    <div id="drop-overlay" class="drop-overlay" hidden>
+      <div class="drop-card">
+        <h2 id="drop-card-title">Suelta para importar en proyectos</h2>
+        <p id="drop-card-desc">Acepta modelos 3D (.glb, .gltf, .fbx, .prisma, .drc, .obj, .zip) y proyectos (.made3d, .json).</p>
+      </div>
+    </div>
+    <!-- Modal: Nuevo proyecto -->
+    <div id="modal-new-project" class="hub-modal" role="dialog" aria-modal="true" aria-labelledby="modal-new-title" hidden>
+      <form id="form-new-project" class="hub-modal-card" autocomplete="off">
+        <div class="hub-modal-head">
+          <h2 id="modal-new-title">Nuevo proyecto</h2>
+          <button type="button" class="modal-close-btn" data-close-modal="modal-new-project" aria-label="Cerrar">&times;</button>
+        </div>
+        <div class="modal-field">
+          <label class="modal-label" for="new-project-name">Nombre del proyecto</label>
+          <input
+            type="text"
+            id="new-project-name"
+            class="modal-input"
+            placeholder="Ej. Personaje sci-fi"
+            maxlength="80"
+            enterkeyhint="enter"
+            data-no-enter-submit="true"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            writingsuggestions="false"
+          />
+        </div>
+        <div class="modal-field">
+          <span class="modal-label">Plantilla inicial</span>
+          <div class="template-grid" id="template-grid">
+            <button type="button" class="template-option is-active" data-template="cube">
+              <strong>Cubo inicial</strong>
+              <small>Cubo con iluminación de estudio</small>
+            </button>
+            <button type="button" class="template-option" data-template="empty">
+              <strong>Escena vacía</strong>
+              <small>Solo luces, suelo y rejilla</small>
+            </button>
+            <button type="button" class="template-option" data-template="sculpt">
+              <strong>Arcilla escultura</strong>
+              <small>Esfera matcap lista para esculpir</small>
+            </button>
+            <button type="button" class="template-option" data-template="rig">
+              <strong>Personaje IK</strong>
+              <small>Modelo humanoide con esqueleto IK de prueba</small>
+            </button>
+            <button type="button" class="template-option" data-template="showcase">
+              <strong>Showcase Made3D</strong>
+              <small>Mallas, Shaders, IK, Partículas, Luces y Animación</small>
+            </button>
+          </div>
+        </div>
+        <label class="check-inline">
+          <input type="checkbox" id="new-project-open-now" checked />
+          <span id="new-open-now-label">Abrir en el estudio al crear</span>
+        </label>
+        <div class="hub-modal-foot">
+          <button type="button" class="hub-btn" data-close-modal="modal-new-project">Cancelar</button>
+          <button type="submit" id="btn-confirm-new-project" class="hub-btn is-primary">Crear proyecto</button>
+        </div>
+      </form>
+    </div>
+    <!-- Modal: Renombrar proyecto -->
+    <div id="modal-rename-project" class="hub-modal" role="dialog" aria-modal="true" aria-labelledby="modal-rename-title" hidden>
+      <form id="form-rename-project" class="hub-modal-card" autocomplete="off">
+        <div class="hub-modal-head">
+          <h2 id="modal-rename-title">Renombrar proyecto</h2>
+          <button type="button" class="modal-close-btn" data-close-modal="modal-rename-project" aria-label="Cerrar">&times;</button>
+        </div>
+        <div class="modal-field">
+          <label class="modal-label" for="rename-project-input">Nuevo nombre</label>
+          <input
+            type="text"
+            id="rename-project-input"
+            class="modal-input"
+            maxlength="80"
+            required
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            writingsuggestions="false"
+          />
+        </div>
+        <div class="hub-modal-foot">
+          <button type="button" class="hub-btn" data-close-modal="modal-rename-project">Cancelar</button>
+          <button type="submit" id="btn-confirm-rename" class="hub-btn is-primary">Guardar nombre</button>
+        </div>
+      </form>
+    </div>
+    <!-- Modal: Exportar proyecto -->
+    <div id="modal-export-project" class="hub-modal" role="dialog" aria-modal="true" aria-labelledby="modal-export-title" hidden>
+      <div class="hub-modal-card">
+        <div class="hub-modal-head">
+          <h2 id="modal-export-title">Exportar proyecto</h2>
+          <button type="button" class="modal-close-btn" data-close-modal="modal-export-project" aria-label="Cerrar">&times;</button>
+        </div>
+        <div id="export-project-subtitle" class="modal-label">Elige el formato de exportación</div>
+        <div class="export-choice-list">
+          <button type="button" id="btn-export-made3d" class="export-choice-btn">
+            <div>
+              <strong id="export-made3d-title">Proyecto completo de Made3D</strong>
+              <small id="export-made3d-desc">Conserva materiales, luces, subdivisión, rig, cámaras y vista previa</small>
+            </div>
+            <span id="export-made3d-ext" class="export-ext-tag">.made3d</span>
+          </button>
+          <button type="button" id="btn-export-glb" class="export-choice-btn">
+            <div>
+              <strong>Escena 3D binaria (GLB)</strong>
+              <small>Un solo archivo compacto con texturas, esqueleto y animaciones</small>
+            </div>
+            <span class="export-ext-tag">.glb</span>
+          </button>
+          <button type="button" id="btn-export-gltf" class="export-choice-btn">
+            <div>
+              <strong>Escena 3D JSON (glTF)</strong>
+              <small>Formato glTF estándar con buffers, texturas, rig y animaciones</small>
+            </div>
+            <span class="export-ext-tag">.gltf</span>
+          </button>
+        </div>
+        <div class="hub-modal-foot">
+          <button type="button" class="hub-btn" data-close-modal="modal-export-project">Cerrar</button>
+        </div>
+      </div>
+    </div>
+    <!-- Modal: Eliminar proyecto -->
+    <div id="modal-delete-project" class="hub-modal" role="dialog" aria-modal="true" aria-labelledby="modal-delete-title" hidden>
+      <div class="hub-modal-card">
+        <div class="hub-modal-head">
+          <h2 id="modal-delete-title">Eliminar proyecto</h2>
+          <button type="button" class="modal-close-btn" data-close-modal="modal-delete-project" aria-label="Cerrar">&times;</button>
+        </div>
+        <div class="delete-preview-row">
+          <img id="delete-preview-thumb" class="delete-preview-thumb" alt="" hidden />
+          <div>
+            <div id="delete-preview-name" style="font-weight: 600;"></div>
+            <div id="delete-preview-meta" class="project-meta"></div>
+          </div>
+        </div>
+        <p style="margin: 0; color: var(--text-dim); font-size: 12.5px;">
+          Esta acción eliminará el proyecto y su escena guardada en este navegador de forma permanente.
+        </p>
+        <div class="hub-modal-foot">
+          <button type="button" class="hub-btn" data-close-modal="modal-delete-project">Cancelar</button>
+          <button type="button" id="btn-confirm-delete" class="hub-btn is-danger">Eliminar</button>
+        </div>
+      </div>
+    </div>
+    <div id="hub-toast" class="hub-toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="./pages/projects.js"></script>
+  </body>
+</html>
